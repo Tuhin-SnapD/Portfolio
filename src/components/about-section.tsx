@@ -1,42 +1,74 @@
+import Image from 'next/image'
 import { ArrowUpRight } from 'lucide-react'
 
-const milestones = [
-  { period: '2025 — now', role: 'Software Engineer 2', company: 'PayU', note: 'Leading PRISM 2.0 and building secure, multi-tenant financial data services.' },
-  { period: '2023 — 2025', role: 'Software Engineer 1', company: 'Bank of America', note: 'Worked on low-latency C++ and Python services for the Global Repo Trading Platform.' },
-  { period: '2019 — 2023', role: 'B.Tech, Computer Science', company: 'Vellore Institute of Technology', note: 'Graduated with an 8.6 GPA and a university merit scholarship.' },
+const timeline = [
+  {
+    index: '01',
+    period: '2025 — Present',
+    role: 'Software Engineer 2',
+    place: 'PayU',
+    note: 'Financial intelligence platforms: multi-tenant architecture, secure data processing, large-scale ingestion, and the backend services behind them.',
+  },
+  {
+    index: '02',
+    period: '2023 — 2025',
+    role: 'Software Engineer',
+    place: 'Bank of America',
+    note: 'Backend engineering on trading-platform infrastructure: C++ and Python services and internal automation.',
+  },
+  {
+    index: '03',
+    period: '2019 — 2023',
+    role: 'B.Tech, Computer Science',
+    place: 'VIT Vellore',
+    note: 'GPA 8.6/10.',
+  },
 ]
 
 export function AboutSection() {
   return (
     <section id="about" className="editorial-rule py-20 sm:py-28">
       <div className="section-shell">
-        <div className="grid gap-12 lg:grid-cols-[0.7fr_1.3fr] lg:gap-24">
+        <div className="grid gap-14 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20">
           <div>
-            <p className="eyebrow">01 / Background</p>
-            <h2 className="section-heading mt-5">Work built for the real world.</h2>
-            <p className="mt-6 text-lg leading-8 text-muted-foreground">I care about the details behind dependable software: clear interfaces, careful data handling, and systems that are easier to operate.</p>
-            <div className="mt-9 border-t border-border pt-6">
-              <p className="text-sm font-semibold uppercase tracking-[0.12em]">Based in Bengaluru, India</p>
-              <p className="mt-2 text-sm text-muted-foreground">Python · C++ · Distributed systems</p>
-            </div>
+            <p className="mono-label">01 / Background</p>
+            <figure className="mt-8 max-w-sm border border-border bg-card p-2.5">
+              <div className="relative aspect-[4/5] overflow-hidden bg-secondary">
+                <Image
+                  src="/images/tuhin.jpg"
+                  alt="Tuhin Chakrabarty"
+                  fill
+                  sizes="(max-width: 1024px) 90vw, 30vw"
+                  className="object-cover"
+                />
+              </div>
+              <figcaption className="flex items-center justify-between px-1 pb-1 pt-2.5 text-[0.68rem] font-medium uppercase tracking-[0.16em] text-muted-foreground">
+                <span>Tuhin Chakrabarty</span>
+                <span>Bengaluru, India</span>
+              </figcaption>
+            </figure>
+            <p className="mt-8 max-w-md leading-7 text-muted-foreground">
+              Away from the day job, I write Byte &amp; Tell — a learn-in-public series where I break down how the systems I build actually work. There is usually a side project in Go, Rust or Python on the stove.
+            </p>
+            <a className="text-link mt-6" href="/resume">Full resume <ArrowUpRight className="h-4 w-4" /></a>
           </div>
+
           <div>
-            <div className="space-y-5 text-base leading-8 text-muted-foreground sm:text-lg">
-              <p>I currently work at PayU, where I lead development on PRISM 2.0, a financial intelligence platform for large-scale SMS ingestion and analysis. My work includes encrypted data pipelines, isolated processing, and the services needed to operate the platform reliably.</p>
-              <p>Before that, I spent more than two years at Bank of America working on trading-platform services and internal automation. I build primarily with Python and C++, and work across React, SQL, Kafka, AWS, and the surrounding delivery stack.</p>
-            </div>
-            <div className="mt-12 border-t border-border">
-              {milestones.map((item) => (
-                <article key={item.company} className="grid gap-2 border-b border-border py-5 sm:grid-cols-[9rem_1fr] sm:gap-6">
-                  <p className="text-sm tabular-nums text-muted-foreground">{item.period}</p>
+            <h2 className="section-heading">Where I&apos;ve worked.</h2>
+            <div className="mt-10 border-t border-border">
+              {timeline.map((item) => (
+                <article key={item.index} className="group grid gap-2 border-b border-border py-6 sm:grid-cols-[3.5rem_8.5rem_1fr] sm:gap-6">
+                  <p className="mono-label pt-1.5">{item.index}</p>
+                  <p className="pt-1 text-sm tabular-nums text-muted-foreground">{item.period}</p>
                   <div>
-                    <h3 className="text-xl">{item.role} <span className="text-primary">·</span> {item.company}</h3>
-                    <p className="mt-2 text-sm leading-6 text-muted-foreground">{item.note}</p>
+                    <h3 className="text-2xl">
+                      {item.role} <span className="text-primary">·</span> {item.place}
+                    </h3>
+                    <p className="mt-2 max-w-xl text-sm leading-6 text-muted-foreground">{item.note}</p>
                   </div>
                 </article>
               ))}
             </div>
-            <a className="text-link mt-6" href="/resume">See my full experience <ArrowUpRight className="h-4 w-4" /></a>
           </div>
         </div>
       </div>

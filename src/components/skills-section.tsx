@@ -1,10 +1,10 @@
 const groups = [
-  { area: 'Languages', list: 'Python, C++, JavaScript, TypeScript, SQL, Perl' },
-  { area: 'Services', list: 'Django, Flask, Tornado, Node.js, REST APIs, microservices' },
-  { area: 'Data & messaging', list: 'PostgreSQL, DynamoDB, MySQL, Oracle, Kafka, RabbitMQ, Amazon SQS' },
-  { area: 'Cloud & delivery', list: 'AWS, Docker, Terraform, Jenkins, Linux, CI/CD' },
-  { area: 'Frontend', list: 'React, Vite, MUI, Tailwind CSS, HTML' },
-  { area: 'Engineering', list: 'Distributed systems, API design, testing, observability, automation, mentoring' },
+  { area: 'Languages', list: ['Python', 'C++', 'JavaScript', 'TypeScript', 'SQL', 'Rust'] },
+  { area: 'Backend', list: ['Django', 'Flask', 'Tornado', 'Node.js', 'REST APIs', 'Microservices'] },
+  { area: 'Infrastructure', list: ['Kafka', 'RabbitMQ', 'Redis', 'Docker', 'AWS', 'Kubernetes', 'Terraform'] },
+  { area: 'Data', list: ['PostgreSQL', 'MySQL', 'DynamoDB', 'Oracle'] },
+  { area: 'Frontend', list: ['React', 'Vite', 'Tailwind CSS'] },
+  { area: 'Interests', list: ['Distributed systems', 'Search engines', 'Payment infrastructure', 'API design', 'Observability', 'Data pipelines'] },
 ]
 
 export function SkillsSection() {
@@ -13,15 +13,25 @@ export function SkillsSection() {
       <div className="section-shell">
         <div className="grid gap-12 lg:grid-cols-[0.7fr_1.3fr] lg:gap-24">
           <div>
-            <p className="eyebrow">02 / Tools & practice</p>
+            <p className="mono-label">02 / Technical identity</p>
             <h2 className="section-heading mt-5">What I work with.</h2>
-            <p className="mt-6 max-w-sm leading-7 text-muted-foreground">A practical toolkit shaped by the systems I have built and supported.</p>
+            <p className="mt-6 max-w-sm leading-7 text-muted-foreground">
+              Tools picked up shipping and operating real systems, not from a checklist.
+            </p>
           </div>
           <dl className="border-t border-border">
             {groups.map((group) => (
-              <div key={group.area} className="grid gap-1 border-b border-border py-5 sm:grid-cols-[10rem_1fr] sm:gap-8">
-                <dt className="font-semibold">{group.area}</dt>
-                <dd className="leading-7 text-muted-foreground">{group.list}</dd>
+              <div key={group.area} className="grid gap-3 border-b border-border py-5 sm:grid-cols-[10rem_1fr] sm:gap-8">
+                <dt className="mono-label pt-1.5">{group.area}</dt>
+                <dd>
+                  <ul className="flex flex-wrap gap-x-2 gap-y-2">
+                    {group.list.map((item, i) => (
+                      <li key={item} className="text-[0.95rem] leading-7">
+                        {item}{i < group.list.length - 1 && <span className="ml-2 text-primary">·</span>}
+                      </li>
+                    ))}
+                  </ul>
+                </dd>
               </div>
             ))}
           </dl>

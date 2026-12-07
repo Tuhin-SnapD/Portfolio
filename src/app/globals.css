@@ -81,6 +81,24 @@
   .text-link {
     @apply inline-flex min-h-11 items-center gap-2 font-semibold text-primary underline decoration-primary/40 underline-offset-4 transition-colors hover:text-foreground;
   }
+  .mono-label {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    @apply text-[0.7rem] font-medium uppercase tracking-[0.18em] text-muted-foreground;
+  }
+  .tech-grid {
+    background-image:
+      linear-gradient(to right, hsl(var(--border) / 0.35) 1px, transparent 1px),
+      linear-gradient(to bottom, hsl(var(--border) / 0.35) 1px, transparent 1px);
+    background-size: 72px 72px;
+    mask-image: radial-gradient(ellipse 90% 80% at 70% 0%, black 30%, transparent 75%);
+  }
+  .topology-edge {
+    animation: topology-pulse 6.3s ease-in-out infinite;
+  }
+  @keyframes topology-pulse {
+    0%, 100% { stroke-opacity: 0.28; }
+    50% { stroke-opacity: 0.9; }
+  }
 }
 
 @layer utilities {
