@@ -40,10 +40,10 @@ export const PERSON = {
 
 export const SITE_NAME = `${PERSON.name} - Software Engineer`
 
-export const SITE_TITLE = 'Tuhin Chakrabarty | Software Engineer at PayU'
+export const SITE_TITLE = 'Tuhin Chakrabarty | Software Engineer 2 at PayU, Bengaluru'
 
 export const SITE_DESCRIPTION =
-  'Tuhin Chakrabarty is a Software Engineer 2 at PayU in Bengaluru, building backend and distributed systems with Python, C++, Kafka, and AWS.'
+  'Tuhin Chakrabarty, Software Engineer 2 at PayU in Bengaluru. Backend and distributed systems in Python, Kubernetes and AWS. Projects, writing and resume.'
 
 export const SITE_KEYWORDS = [
   'Tuhin Chakrabarty',
@@ -79,7 +79,6 @@ export const PERSON_KNOWS_ABOUT = [
   'C++',
   'JavaScript',
   'SQL',
-  'Perl',
   'React',
   'TypeScript',
   'Django',
@@ -90,6 +89,7 @@ export const PERSON_KNOWS_ABOUT = [
   'Microservices',
   'AWS',
   'Docker',
+  'Kubernetes',
   'Terraform',
   'PostgreSQL',
   'DynamoDB',

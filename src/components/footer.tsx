@@ -23,6 +23,7 @@ export function Footer() {
             </p>
           </div>
           <ul className="flex flex-wrap items-center gap-x-6 gap-y-2">
+            <li><Link href="/about" className="inline-flex min-h-11 items-center text-sm text-muted-foreground transition-colors hover:text-primary">About</Link></li>
             <li><Link href="/resume" className="inline-flex min-h-11 items-center text-sm text-muted-foreground transition-colors hover:text-primary">Resume</Link></li>
             <li><Link href="/blog" className="inline-flex min-h-11 items-center text-sm text-muted-foreground transition-colors hover:text-primary">Writing</Link></li>
             {profiles.map(({ label, href, icon: Icon }) => (
