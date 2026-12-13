@@ -48,8 +48,9 @@ export function HeroSection() {
       <div className="section-shell relative">
         <div className="grid gap-14 lg:grid-cols-[1.5fr_0.5fr] lg:gap-16">
           <div>
-            <p className="mono-label mb-8">Tuhin Chakrabarty — Software Engineer 2 @ PayU</p>
+            <p className="mono-label mb-8">Software Engineer 2 @ PayU — Bengaluru, India</p>
             <h1 className="font-display max-w-4xl text-[3.4rem] leading-[1.04] tracking-[-0.055em] sm:text-7xl lg:text-[5.9rem]">
+              <span className="mb-5 block text-base font-normal uppercase tracking-[0.18em] text-muted-foreground sm:mb-7 sm:text-lg">Tuhin Chakrabarty</span>
               Engineering systems<br className="hidden sm:block" /> beyond the <span className="text-primary">happy path</span>.
             </h1>
             <p className="mt-8 max-w-xl text-lg leading-8 text-muted-foreground">

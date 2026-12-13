@@ -29,7 +29,9 @@ export function personSchema(): Json {
     name: PERSON.name,
     givenName: PERSON.givenName,
     familyName: PERSON.familyName,
+    alternateName: ['Tuhin-SnapD', 'Tuhin Chakrabarty PayU'],
     url: SITE_URL,
+    mainEntityOfPage: { '@type': 'WebPage', '@id': SITE_URL },
     image: absoluteUrl(PERSON.image),
     jobTitle: PERSON.jobTitle,
     description: SITE_DESCRIPTION,
@@ -50,6 +52,14 @@ export function personSchema(): Json {
       addressRegion: 'Karnataka',
       addressCountry: 'IN',
     },
+    hasOccupation: {
+      '@type': 'Occupation',
+      name: 'Software Engineer',
+      occupationalCategory: '15-1252.00',
+      skills:
+        'Python, AWS, Kubernetes, Kafka, PostgreSQL, distributed systems, payments infrastructure',
+    },
+    knowsLanguage: ['English', 'Hindi', 'Bengali'],
     knowsAbout: PERSON_KNOWS_ABOUT,
     sameAs: SOCIAL_PROFILES,
   }

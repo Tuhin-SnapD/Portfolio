@@ -50,7 +50,10 @@ export function AboutSection() {
             <p className="mt-8 max-w-md leading-7 text-muted-foreground">
               Away from the day job, I write Byte &amp; Tell — a learn-in-public series where I break down how the systems I build actually work. There is usually a side project in Go, Rust or Python on the stove.
             </p>
-            <a className="text-link mt-6" href="/resume">Full resume <ArrowUpRight className="h-4 w-4" /></a>
+            <div className="mt-6 flex flex-wrap items-center gap-6">
+              <a className="text-link" href="/about">More about me <ArrowUpRight className="h-4 w-4" /></a>
+              <a className="text-link" href="/resume">Full resume <ArrowUpRight className="h-4 w-4" /></a>
+            </div>
           </div>
 
           <div>
