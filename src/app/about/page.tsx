@@ -5,7 +5,7 @@ import { BreadcrumbJsonLd, ProfilePageJsonLd } from '@/components/structured-dat
 import { PERSON, SITE_URL } from '@/lib/site'
 
 export const metadata: Metadata = {
-  title: { absolute: 'About Tuhin Chakrabarty | Backend engineer at PayU' },
+  title: { absolute: 'About Tuhin Chakrabarty | Software Engineer 2 at PayU, Bengaluru' },
   description:
     'About Tuhin Chakrabarty, a software engineer in Bengaluru. Software Engineer 2 at PayU working on backend, distributed systems and payment infrastructure.',
   alternates: { canonical: '/about' },
@@ -15,7 +15,7 @@ export const metadata: Metadata = {
     lastName: PERSON.familyName,
     username: 'Tuhin-SnapD',
     url: `${SITE_URL}/about`,
-    title: 'About Tuhin Chakrabarty | Backend engineer at PayU',
+    title: 'About Tuhin Chakrabarty | Software Engineer 2 at PayU, Bengaluru',
     description:
       'About Tuhin Chakrabarty, a software engineer in Bengaluru. Software Engineer 2 at PayU working on backend, distributed systems and payment infrastructure.',
   },
