@@ -46,7 +46,7 @@ export function HeroSection() {
       <div className="section-shell relative">
         <div className="grid gap-12 lg:grid-cols-[1fr_360px] lg:items-start lg:gap-14">
           <div>
-            <p className="sticker -rotate-1">Software Engineer 2 @ PayU — Bengaluru, India</p>
+            <p className="sticker -rotate-1">Software Engineer 2 @ PayU · Bengaluru, India</p>
 
             <h1 className="mt-7">
               <span className="block font-display text-[clamp(2.7rem,7vw,5.6rem)] font-extrabold uppercase leading-[0.84] tracking-[-0.045em]">
@@ -81,7 +81,7 @@ export function HeroSection() {
 
             <p className="mt-8 flex items-center gap-3 label text-muted-foreground">
               <span className="h-2.5 w-2.5 shrink-0 animate-pulse bg-accent" aria-hidden="true" />
-              Open to interesting engineering conversations — Bengaluru, India
+              Open to interesting engineering conversations · Bengaluru, India
             </p>
           </div>
 

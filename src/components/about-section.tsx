@@ -40,7 +40,7 @@ export function AboutSection() {
         <div className="mt-12 grid gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
           <div>
             <p className="max-w-md text-[1.02rem] leading-8 text-muted-foreground">
-              Away from the day job, I write Byte &amp; Tell — a learn-in-public series where I break down how the
+              Away from the day job, I write Byte &amp; Tell · a learn-in-public series where I break down how the
               systems I build actually work. There is usually a side project in Go, Rust or Python on the stove.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">

@@ -260,6 +260,80 @@
   }
 }
 
+@layer components {
+  .prose {
+    color: hsl(var(--foreground));
+    font-size: 1.02rem;
+    line-height: 1.8;
+    max-width: 68ch;
+  }
+  .prose p,
+  .prose li {
+    color: hsl(var(--muted-foreground));
+    margin-block: 1.15em;
+  }
+  .prose h1,
+  .prose h2,
+  .prose h3,
+  .prose h4 {
+    font-family: var(--font-display), ui-sans-serif, system-ui, sans-serif;
+    font-weight: 700;
+    color: hsl(var(--foreground));
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    margin-top: 2.2em;
+    margin-bottom: 0.6em;
+    text-transform: none;
+  }
+  .prose h1 { font-size: 2rem; }
+  .prose h2 { font-size: 1.5rem; }
+  .prose h3 { font-size: 1.2rem; }
+  .prose h4 { font-size: 1.02rem; }
+  .prose strong { color: hsl(var(--foreground)); font-weight: 700; }
+  .prose a {
+    color: hsl(var(--accent));
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
+  }
+  .prose a:hover { color: hsl(var(--foreground)); }
+  .prose ul, .prose ol { margin-block: 1.15em; padding-left: 1.35em; }
+  .prose ul { list-style: square; }
+  .prose ol { list-style: decimal; }
+  .prose li { margin-block: 0.45em; padding-left: 0.25em; }
+  .prose li::marker { color: hsl(var(--primary)); }
+  .prose blockquote {
+    border-left: 3px solid hsl(var(--accent));
+    background: hsl(var(--card));
+    padding: 0.85rem 1rem;
+    margin-block: 1.6em;
+    color: hsl(var(--muted-foreground));
+    font-style: normal;
+  }
+  .prose blockquote p { margin-block: 0.35em; }
+  .prose code {
+    font-family: var(--font-mono), ui-monospace, monospace;
+    font-size: 0.86em;
+    background: hsl(var(--card));
+    border: 1px solid hsl(var(--border));
+    padding: 0.1em 0.35em;
+    color: hsl(var(--foreground));
+  }
+  .prose pre {
+    background: hsl(var(--card));
+    border: 2px solid hsl(var(--border));
+    padding: 1rem;
+    overflow-x: auto;
+    margin-block: 1.6em;
+  }
+  .prose pre code { background: none; border: 0; padding: 0; font-size: 0.82rem; line-height: 1.7; }
+  .prose img { border: 2px solid hsl(var(--border)); margin-block: 1.6em; }
+  .prose hr { border: 0; border-top: 2px solid hsl(var(--border)); margin-block: 2em; }
+  .prose table { width: 100%; border-collapse: collapse; margin-block: 1.6em; font-size: 0.92rem; }
+  .prose th, .prose td { border: 1px solid hsl(var(--border)); padding: 0.5rem 0.65rem; text-align: left; }
+  .prose th { background: hsl(var(--card)); color: hsl(var(--foreground)); }
+}
+
 @layer utilities {
   .scrollbar-hide {
     -ms-overflow-style: none;

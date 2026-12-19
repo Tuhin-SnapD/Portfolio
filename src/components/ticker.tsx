@@ -3,7 +3,7 @@ const items = [
   'Backend · Distributed systems · Fintech',
   '7 projects, all code public',
   'Bengaluru, India',
-  'Byte & Tell — learn in public',
+  'Byte & Tell · learn in public',
   'Python · C++ · Kafka · Kubernetes',
 ]
 
