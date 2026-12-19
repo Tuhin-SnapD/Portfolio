@@ -10,22 +10,22 @@ export const metadata: Metadata = {
 
 const roles = [
   {
-    company: 'PayU', title: 'Software Engineer 2', period: 'Dec 2025 — Present',
+    company: 'PayU', title: 'Software Engineer 2', period: 'Dec 2025 – Present',
     summary: 'Leading PRISM 2.0, a multi-tenant financial intelligence platform for large-scale SMS ingestion and analysis.',
     details: 'Own architecture and reliability across encrypted data pipelines, isolated processing, event-driven services, and cloud deployments.',
   },
   {
-    company: 'Bank of America', title: 'Software Engineer 1', period: 'Jul 2023 — Nov 2025',
+    company: 'Bank of America', title: 'Software Engineer 1', period: 'Jul 2023 – Nov 2025',
     summary: 'Built low-latency C++ and Python services for the Apex/Martini Global Repo Trading Platform.',
     details: 'Designed an internal Python/Tornado support platform and a React + Flask regression framework that cut manual QA effort by about 90%. Received two Global Gold Recognition Awards.',
   },
   {
-    company: 'Pantech ProEd', title: 'Student Intern', period: 'Jan 2022 — Jun 2023',
+    company: 'Pantech ProEd', title: 'Student Intern', period: 'Jan 2022 – Jun 2023',
     summary: 'Worked across Python, machine learning, data pipelines, computer vision, and edge deployment.',
     details: 'Projects included model development, Excel automation, SQL/NoSQL work, Tableau and Power BI reports, and Raspberry Pi deployment.',
   },
-  { company: 'Able', title: 'Django Developer', period: 'Feb 2022 — Apr 2022', summary: 'Built a lead-management application using Django, Python, Jinja, Tailwind CSS, and SQLite.', details: 'Added analytics workflows to qualify and track incoming leads.' },
-  { company: 'Foxmula', title: 'JavaScript Developer', period: 'Nov 2021 — Jan 2022', summary: 'Built a real-time group chat app with Socket.IO and Node.js.', details: 'Supported anonymous multi-room conversations for concurrent users.' },
+  { company: 'Able', title: 'Django Developer', period: 'Feb 2022 – Apr 2022', summary: 'Built a lead-management application using Django, Python, Jinja, Tailwind CSS, and SQLite.', details: 'Added analytics workflows to qualify and track incoming leads.' },
+  { company: 'Foxmula', title: 'JavaScript Developer', period: 'Nov 2021 – Jan 2022', summary: 'Built a real-time group chat app with Socket.IO and Node.js.', details: 'Supported anonymous multi-room conversations for concurrent users.' },
 ]
 
 export default function ResumePage() {
@@ -48,7 +48,7 @@ export default function ResumePage() {
             <p className="mt-4 text-lg leading-8">I build backend services and distributed systems with Python and C++, and work across React, SQL, Kafka, AWS, and cloud delivery.</p>
             <div className="mt-8 border-t border-border pt-5 text-sm leading-7 text-muted-foreground">
               <p>B.Tech, Computer Science & Engineering</p>
-              <p>Vellore Institute of Technology · 2019 — 2023</p>
+              <p>Vellore Institute of Technology · 2019 – 2023</p>
               <p>GPA 8.6 / 10 · Merit Scholarship</p>
             </div>
           </div>

@@ -69,7 +69,7 @@ export default async function BlogPostPage({ params }: { params: { slug: string 
             <span className="inline-flex items-center gap-1.5"><Calendar className="h-4 w-4" />{formatDate(post.date)}</span>
             <span className="inline-flex items-center gap-1.5"><Clock className="h-4 w-4" />{post.readTime}</span>
             <span className="inline-flex items-center gap-1.5"><FileCode2 className="h-4 w-4" />{post.language}</span>
-            {post.stars > 0 && <span className="inline-flex items-center gap-1.5"><Star className="h-4 w-4" />{post.stars} stars</span>}
+            {post.stars > 0 && <span className="inline-flex items-center gap-1.5"><Star className="h-4 w-4" />{post.stars} {post.stars === 1 ? 'star' : 'stars'}</span>}
           </div>
           <details className="mt-10 border-y border-border py-5">
             <summary className="min-h-11 cursor-pointer font-semibold text-primary">Open the full technical write-up</summary>

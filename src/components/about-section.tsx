@@ -4,21 +4,21 @@ import { ArrowUpRight } from 'lucide-react'
 const timeline = [
   {
     index: '01',
-    period: '2025 — Present',
+    period: '2025 – Present',
     role: 'Software Engineer 2',
     place: 'PayU',
     note: 'Financial intelligence platforms: multi-tenant architecture, secure data processing, large-scale ingestion, and the backend services behind them.',
   },
   {
     index: '02',
-    period: '2023 — 2025',
+    period: '2023 – 2025',
     role: 'Software Engineer',
     place: 'Bank of America',
     note: 'Backend engineering on trading-platform infrastructure: C++ and Python services and internal automation.',
   },
   {
     index: '03',
-    period: '2019 — 2023',
+    period: '2019 – 2023',
     role: 'B.Tech, Computer Science',
     place: 'VIT Vellore',
     note: 'GPA 8.6/10.',
