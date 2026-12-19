@@ -17,7 +17,7 @@ export function generateStaticParams() {
 export function generateMetadata({ params }: Params): Metadata {
   const study = getCaseStudy(params.slug)
   if (!study) return { title: 'Case study not found' }
-  const title = `${study.name} — ${study.kind}`
+  const title = `${study.name} · ${study.kind}`
   return {
     title,
     description: study.oneLine,
@@ -100,9 +100,9 @@ export default function CaseStudyPage({ params }: Params) {
           </div>
 
           {study.demo ? (
-            <p className="mt-3 label text-muted-foreground">
+            <p className="mt-3 font-mono text-[0.72rem] leading-5 text-muted-foreground">
               Live app: <span className="text-foreground">{study.demo}</span>
-              {study.demoNote ? ` — ${study.demoNote}` : ''}
+              {study.demoNote ? ` · ${study.demoNote}` : ''}
             </p>
           ) : (
             <p className="mt-3 max-w-2xl text-[0.9rem] leading-6 text-muted-foreground">
@@ -117,8 +117,8 @@ export default function CaseStudyPage({ params }: Params) {
               <div className="relative aspect-[16/10] overflow-hidden bg-secondary">
                 <Image src={study.image.src} alt={study.image.alt} fill sizes="(max-width: 1024px) 92vw, 1100px" className="object-cover object-top" />
               </div>
-              <figcaption className="label mt-2.5 flex items-center justify-between border-t-[3px] border-foreground pt-2.5 text-muted-foreground">
-                <span className="text-foreground">{study.name}, running</span>
+              <figcaption className="mt-2.5 flex items-center justify-between gap-3 border-t-[3px] border-foreground pt-2.5 font-mono text-[0.68rem] leading-5 tracking-[0.06em] text-muted-foreground">
+                <span className="uppercase tracking-[0.16em] text-foreground">{study.name}, running</span>
                 <span>{study.demo?.replace('https://', '')}</span>
               </figcaption>
             </figure>

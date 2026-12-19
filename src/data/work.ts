@@ -85,7 +85,7 @@ export const PROJECTS: ProjectCard[] = [
     problem:
       'Reconciliation work is mostly evidence gathering: slow, manual, and easy to get wrong under time pressure.',
     build:
-      'An immutable double-entry ledger at the core, with deterministic services for money movement and matching. Designed so an AI assistant gathers evidence and drafts recommendations that a human reviews — the ledger stays deterministic, the assistant never moves money.',
+      'An immutable double-entry ledger at the core, with deterministic services for money movement and matching. Designed so an AI assistant gathers evidence and drafts recommendations that a human reviews · the ledger stays deterministic, the assistant never moves money.',
     stack: ['Python', 'Double-entry ledger', 'Settlement matching', 'Human-in-the-loop AI'],
     url: `${REPO}/reconai`,
   },
@@ -122,7 +122,7 @@ export const PROJECTS: ProjectCard[] = [
     title: 'NewsMelt',
     kind: 'News analysis',
     problem:
-      'One story is rarely one story — related coverage is scattered and hard to read as a whole.',
+      'One story is rarely one story · related coverage is scattered and hard to read as a whole.',
     build:
       'A news research tool that groups related stories and brings topic summaries and network visualisations into one workspace.',
     stack: ['Python', 'spaCy', 'NetworkX', 'PyTorch'],

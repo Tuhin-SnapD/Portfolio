@@ -7,14 +7,14 @@ import { CASE_STUDIES, PROJECTS } from '@/data/work'
 import { SITE_URL } from '@/lib/site'
 
 export const metadata: Metadata = {
-  title: { absolute: 'Work — every project | Tuhin Chakrabarty' },
+  title: { absolute: 'Work · every project | Tuhin Chakrabarty' },
   description:
     'All ten projects by Tuhin Chakrabarty: what each one does, its stack, its honest status, and a case study where one exists.',
   alternates: { canonical: '/work' },
   openGraph: {
     type: 'website',
     url: `${SITE_URL}/work`,
-    title: 'Work — every project | Tuhin Chakrabarty',
+    title: 'Work · every project | Tuhin Chakrabarty',
     description: 'All ten projects, with what each does, its stack and its honest status.',
   },
 }
