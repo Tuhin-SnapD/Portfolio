@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from 'next'
+import { Archivo, Inter, JetBrains_Mono } from 'next/font/google'
 import './globals.css'
 import { ThemeProvider } from '@/components/theme-provider'
 import { Toaster } from '@/components/ui/toaster'
@@ -15,6 +16,10 @@ import {
   SITE_URL,
   absoluteUrl,
 } from '@/lib/site'
+
+const display = Archivo({ subsets: ['latin'], variable: '--font-display', display: 'swap' })
+const body = Inter({ subsets: ['latin'], variable: '--font-body', display: 'swap' })
+const mono = JetBrains_Mono({ subsets: ['latin'], weight: ['400', '500', '700'], variable: '--font-mono', display: 'swap' })
 
 const googleSiteVerification = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
 
@@ -76,11 +81,8 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#f9f7f1' },
-    { media: '(prefers-color-scheme: dark)', color: '#1d1816' },
-  ],
-  colorScheme: 'light dark',
+  themeColor: [{ media: '(prefers-color-scheme: dark)', color: '#0B1220' }],
+  colorScheme: 'dark',
   width: 'device-width',
   initialScale: 1,
 }
@@ -91,7 +93,7 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" className={`${display.variable} ${body.variable} ${mono.variable}`} suppressHydrationWarning>
       <head>
         {/* Identity signals: connect this site to the profiles that mention Tuhin. */}
         <link rel="me" href={PERSON.github} />
@@ -99,22 +101,13 @@ export default function RootLayout({
         <link rel="me" href={PERSON.hackerrank} />
         <link rel="author" href={SITE_URL} />
         <link rel="alternate" type="application/pdf" href={absoluteUrl(PERSON.resume)} title="Tuhin Chakrabarty - Resume (PDF)" />
-        {/* Plausible is injected once by <Analytics /> below - it used to be duplicated here
-            with a placeholder domain, which caused a wasted request on every page load. */}
       </head>
-      <body className="overflow-x-hidden">
+      <body className="overflow-x-hidden bg-background text-foreground">
         <WebsiteJsonLd />
-        <ThemeProvider
-          attribute="class"
-          defaultTheme="system"
-          enableSystem
-          disableTransitionOnChange
-        >
-          <div className="relative min-h-screen bg-background overflow-x-hidden">
+        <ThemeProvider attribute="class" forcedTheme="dark" enableSystem={false} disableTransitionOnChange>
+          <div className="relative min-h-screen overflow-x-hidden bg-background">
             <Header />
-            <main className="flex-1">
-              {children}
-            </main>
+            <main className="flex-1">{children}</main>
             <Footer />
           </div>
           <Toaster />

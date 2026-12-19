@@ -9,28 +9,26 @@ const groups = [
 
 export function SkillsSection() {
   return (
-    <section id="skills" className="bg-secondary/55 py-20 sm:py-24">
+    <section id="skills" className="scroll-mt-28 border-t-[3px] border-foreground bg-card py-16 sm:py-24">
       <div className="section-shell">
-        <div className="grid gap-12 lg:grid-cols-[0.7fr_1.3fr] lg:gap-24">
+        <div className="grid gap-10 lg:grid-cols-[0.7fr_1.3fr] lg:gap-16">
           <div>
-            <p className="mono-label">02 / Technical identity</p>
-            <h2 className="section-heading mt-5">What I work with.</h2>
-            <p className="mt-6 max-w-sm leading-7 text-muted-foreground">
+            <p className="label text-accent">02 / Technical identity</p>
+            <h2 className="section-heading mt-4">What I work with.</h2>
+            <p className="mt-5 max-w-sm text-[1.02rem] leading-8 text-muted-foreground">
               Tools picked up shipping and operating real systems, not from a checklist.
             </p>
           </div>
-          <dl className="border-t border-border">
+          <dl className="border-t-[3px] border-foreground">
             {groups.map((group) => (
-              <div key={group.area} className="grid gap-3 border-b border-border py-5 sm:grid-cols-[10rem_1fr] sm:gap-8">
-                <dt className="mono-label pt-1.5">{group.area}</dt>
-                <dd>
-                  <ul className="flex flex-wrap gap-x-2 gap-y-2">
-                    {group.list.map((item, i) => (
-                      <li key={item} className="text-[0.95rem] leading-7">
-                        {item}{i < group.list.length - 1 && <span className="ml-2 text-primary">·</span>}
-                      </li>
-                    ))}
-                  </ul>
+              <div key={group.area} className="grid gap-3 border-b-[3px] border-foreground py-5 sm:grid-cols-[8.5rem_1fr] sm:gap-6">
+                <dt className="label pt-1.5 text-accent">{group.area}</dt>
+                <dd className="flex flex-wrap gap-2">
+                  {group.list.map((item) => (
+                    <span key={item} className="chip bg-background">
+                      {item}
+                    </span>
+                  ))}
                 </dd>
               </div>
             ))}
