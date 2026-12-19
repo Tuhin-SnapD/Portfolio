@@ -1,3 +1,4 @@
+import Image from 'next/image'
 import { ArrowUpRight, Download, Github, Linkedin, Mail } from 'lucide-react'
 import { HackerRankIcon } from '@/components/icons'
 
@@ -13,20 +14,25 @@ const edges: Array<[number, number]> = [[0, 1], [0, 2], [1, 3], [2, 3], [3, 4], 
 
 function Topology() {
   return (
-    <svg viewBox="0 0 300 86" className="h-auto w-full" role="img" aria-label="Abstract diagram of a distributed system: an ingest node fanning out to shards, a ledger, and reconciliation">
+    <svg
+      viewBox="0 0 300 86"
+      className="h-auto w-full"
+      role="img"
+      aria-label="Abstract diagram of a distributed system: an ingest node fanning out to shards, a ledger, and reconciliation"
+    >
       {edges.map(([a, b], i) => (
         <line
           key={i}
           x1={nodes[a].x} y1={nodes[a].y} x2={nodes[b].x} y2={nodes[b].y}
-          stroke="currentColor" strokeOpacity="0.28" strokeWidth="1"
+          stroke="currentColor" strokeOpacity="0.35" strokeWidth="1.5"
           className="topology-edge" style={{ animationDelay: `${i * 0.9}s` }}
         />
       ))}
       {nodes.map((n, i) => (
         <g key={n.id}>
-          <circle cx={n.x} cy={n.y} r="4.5" className="fill-background" stroke="currentColor" strokeWidth="1.4" />
-          <circle cx={n.x} cy={n.y} r="2" className={i === 3 ? 'fill-primary' : 'fill-foreground'} />
-          <text x={n.x + 8} y={n.y + 3.5} className="fill-muted-foreground" fontSize="7" fontFamily="ui-monospace, monospace">{n.id}</text>
+          <rect x={n.x - 4} y={n.y - 4} width="8" height="8" className="fill-background" stroke="currentColor" strokeWidth="1.5" />
+          <rect x={n.x - 1.5} y={n.y - 1.5} width="3" height="3" className={i === 3 ? 'fill-accent' : 'fill-foreground'} />
+          <text x={n.x + 9} y={n.y + 3.5} className="fill-muted-foreground" fontSize="7" fontFamily="var(--font-mono), monospace">{n.id}</text>
         </g>
       ))}
     </svg>
@@ -43,52 +49,81 @@ const links = [
 
 export function HeroSection() {
   return (
-    <section id="home" className="relative overflow-hidden pt-28 pb-16 sm:pt-36 sm:pb-24">
-      <div aria-hidden="true" className="tech-grid pointer-events-none absolute inset-0" />
+    <section id="home" className="relative scroll-mt-28 overflow-hidden pt-[7.5rem] pb-16 sm:pt-[9rem] sm:pb-24">
+      <div aria-hidden="true" className="blueprint pointer-events-none absolute inset-0 opacity-70" />
       <div className="section-shell relative">
-        <div className="grid gap-14 lg:grid-cols-[1.5fr_0.5fr] lg:gap-16">
+        <div className="grid gap-12 lg:grid-cols-[1fr_360px] lg:items-start lg:gap-14">
           <div>
-            <p className="mono-label mb-8">Software Engineer 2 @ PayU — Bengaluru, India</p>
-            <h1 className="font-display max-w-4xl text-[3.4rem] leading-[1.04] tracking-[-0.055em] sm:text-7xl lg:text-[5.9rem]">
-              <span className="mb-5 block text-base font-normal uppercase tracking-[0.18em] text-muted-foreground sm:mb-7 sm:text-lg">Tuhin Chakrabarty</span>
-              Engineering systems<br className="hidden sm:block" /> beyond the <span className="text-primary">happy path</span>.
+            <p className="sticker -rotate-1">Software Engineer 2 @ PayU — Bengaluru, India</p>
+
+            <h1 className="mt-7">
+              <span className="block font-display text-[clamp(2.7rem,7vw,5.6rem)] font-extrabold uppercase leading-[0.84] tracking-[-0.045em]">
+                <span className="block">Tuhin</span>
+                <span className="block">Chakrabarty<span className="text-primary">.</span></span>
+              </span>
+              <span className="mt-6 block max-w-2xl text-balance font-display text-[clamp(1.35rem,2.5vw,2.05rem)] font-bold leading-[1.12] tracking-[-0.02em]">
+                Engineering systems beyond the <mark>happy path</mark>.
+              </span>
             </h1>
-            <p className="mt-8 max-w-xl text-lg leading-8 text-muted-foreground">
-              I&apos;m a software engineer working across backend infrastructure, distributed systems and financial technology. I enjoy building systems where reliability, scale and correctness actually matter.
+
+            <p className="mt-7 max-w-xl text-[1.02rem] leading-8 text-muted-foreground">
+              I&apos;m a software engineer working across backend infrastructure, distributed systems and financial
+              technology. I enjoy building systems where reliability, scale and correctness actually matter.
             </p>
-            <ul className="mt-10 flex flex-wrap items-center gap-x-7 gap-y-3">
+
+            <ul className="mt-8 flex flex-wrap gap-3.5">
               {links.map(({ label, href, icon: Icon, download }) => (
                 <li key={label}>
                   <a
                     href={href}
                     {...(download ? { download: true } : { target: '_blank', rel: 'noopener noreferrer' })}
-                    className="group inline-flex min-h-11 items-center gap-2 border-b border-transparent pb-1 text-sm font-semibold transition-colors hover:border-primary hover:text-primary"
+                    className="push brut inline-flex min-h-11 items-center gap-2 bg-card px-3.5 label text-foreground transition-colors hover:bg-primary hover:text-background"
                   >
-                    <Icon className="h-4 w-4 text-muted-foreground transition-colors group-hover:text-primary" />
+                    <Icon className="h-4 w-4" />
                     {label}
-                    <ArrowUpRight className="h-3.5 w-3.5 text-muted-foreground transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-primary" />
+                    <ArrowUpRight className="h-3.5 w-3.5" />
                   </a>
                 </li>
               ))}
             </ul>
-            <p className="mt-10 flex items-center gap-2.5 text-sm text-muted-foreground">
-              <span className="relative flex h-2 w-2">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-primary opacity-60" />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-primary" />
-              </span>
+
+            <p className="mt-8 flex items-center gap-3 label text-muted-foreground">
+              <span className="h-2.5 w-2.5 shrink-0 animate-pulse bg-accent" aria-hidden="true" />
               Open to interesting engineering conversations — Bengaluru, India
             </p>
           </div>
 
-          <aside className="hidden self-end border border-border bg-card/60 p-5 lg:block">
-            <p className="mono-label mb-4">fig. 01</p>
-            <div className="text-foreground">
-              <Topology />
-            </div>
-            <p className="mt-4 border-t border-border pt-3 text-xs leading-5 text-muted-foreground">
-              The shape of most things I build: events in, state you can replay, discrepancies you can explain.
-            </p>
-          </aside>
+          <div className="flex flex-col gap-6">
+            <figure className="brut group relative bg-card p-2.5 shadow-hard-accent">
+              <span className="absolute -left-3 -top-3 z-10 border-[3px] border-foreground bg-accent px-2 py-0.5 label text-background">
+                Fig. 01
+              </span>
+              <div className="relative aspect-[4/5] overflow-hidden bg-secondary">
+                <Image
+                  src="/images/tuhin.jpg"
+                  alt="Tuhin Chakrabarty"
+                  fill
+                  priority
+                  sizes="(max-width: 1024px) 90vw, 360px"
+                  className="object-cover grayscale-[85%] contrast-[1.06] transition-[filter] duration-500 group-hover:grayscale-0"
+                />
+              </div>
+              <figcaption className="mt-2.5 flex items-center justify-between gap-2 border-t-[3px] border-foreground pt-2.5 label text-muted-foreground">
+                <span className="text-foreground">Tuhin Chakrabarty</span>
+                <span>Bengaluru, India</span>
+              </figcaption>
+            </figure>
+
+            <aside className="brut hidden bg-card p-4 lg:block">
+              <p className="label mb-3 text-accent">Fig. 02</p>
+              <div className="text-foreground">
+                <Topology />
+              </div>
+              <p className="mt-3 border-t-2 border-foreground/40 pt-3 text-xs leading-5 text-muted-foreground">
+                The shape of most things I build: events in, state you can replay, discrepancies you can explain.
+              </p>
+            </aside>
+          </div>
         </div>
       </div>
     </section>
