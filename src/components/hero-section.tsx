@@ -1,6 +1,6 @@
 import Image from 'next/image'
-import { ArrowUpRight, Download, Github, Linkedin, Mail } from 'lucide-react'
-import { HackerRankIcon } from '@/components/icons'
+import Link from 'next/link'
+import { ArrowUpRight, Download } from 'lucide-react'
 
 const nodes = [
   { id: 'ingest', x: 30, y: 38 },
@@ -39,14 +39,6 @@ function Topology() {
   )
 }
 
-const links = [
-  { label: 'GitHub', href: 'https://github.com/Tuhin-SnapD', icon: Github },
-  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/tuhin-chakrabarty-1074aa19b/', icon: Linkedin },
-  { label: 'HackerRank', href: 'https://www.hackerrank.com/profile/tuhinchakrabart1', icon: HackerRankIcon },
-  { label: 'Email', href: 'mailto:tuhinchakrabarty14@gmail.com', icon: Mail },
-  { label: 'Resume', href: '/Tuhin_Chakrabarty_Resume.pdf', icon: Download, download: true },
-]
-
 export function HeroSection() {
   return (
     <section id="home" className="relative scroll-mt-28 overflow-hidden pt-[7.5rem] pb-16 sm:pt-[9rem] sm:pb-24">
@@ -71,21 +63,21 @@ export function HeroSection() {
               technology. I enjoy building systems where reliability, scale and correctness actually matter.
             </p>
 
-            <ul className="mt-8 flex flex-wrap gap-3.5">
-              {links.map(({ label, href, icon: Icon, download }) => (
-                <li key={label}>
-                  <a
-                    href={href}
-                    {...(download ? { download: true } : { target: '_blank', rel: 'noopener noreferrer' })}
-                    className="push brut inline-flex min-h-11 items-center gap-2 bg-card px-3.5 label text-foreground transition-colors hover:bg-primary hover:text-background"
-                  >
-                    <Icon className="h-4 w-4" />
-                    {label}
-                    <ArrowUpRight className="h-3.5 w-3.5" />
-                  </a>
-                </li>
-              ))}
-            </ul>
+            <div className="mt-8 flex flex-wrap gap-3.5">
+              <Link
+                href="/work"
+                className="push brut inline-flex min-h-12 items-center gap-2 bg-primary px-5 label text-background"
+              >
+                See the work <ArrowUpRight className="h-4 w-4" />
+              </Link>
+              <a
+                href="/Tuhin_Chakrabarty_Resume.pdf"
+                download
+                className="push brut inline-flex min-h-12 items-center gap-2 bg-card px-5 label text-foreground transition-colors hover:bg-accent hover:text-background"
+              >
+                <Download className="h-4 w-4" /> Resume
+              </a>
+            </div>
 
             <p className="mt-8 flex items-center gap-3 label text-muted-foreground">
               <span className="h-2.5 w-2.5 shrink-0 animate-pulse bg-accent" aria-hidden="true" />

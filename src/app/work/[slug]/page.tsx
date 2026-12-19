@@ -1,4 +1,5 @@
 import { Metadata } from 'next'
+import Image from 'next/image'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { ArrowLeft, ArrowUpRight, ExternalLink, Github } from 'lucide-react'
@@ -109,6 +110,18 @@ export default function CaseStudyPage({ params }: Params) {
                 ? 'There is nothing to host: this repository holds architecture documents and decision records, not running code.'
                 : 'This milestone has no deployed app. Run it locally from the repository with the steps in its README.'}
             </p>
+          )}
+
+          {study.image && (
+            <figure className="brut mt-8 bg-card p-2.5 shadow-hard">
+              <div className="relative aspect-[16/10] overflow-hidden bg-secondary">
+                <Image src={study.image.src} alt={study.image.alt} fill sizes="(max-width: 1024px) 92vw, 1100px" className="object-cover object-top" />
+              </div>
+              <figcaption className="label mt-2.5 flex items-center justify-between border-t-[3px] border-foreground pt-2.5 text-muted-foreground">
+                <span className="text-foreground">{study.name}, running</span>
+                <span>{study.demo?.replace('https://', '')}</span>
+              </figcaption>
+            </figure>
           )}
 
           <dl className="mt-8 grid gap-0 border-t-2 border-foreground/30 sm:grid-cols-3">

@@ -111,11 +111,10 @@
 
   .section-heading {
     font-family: var(--font-display), ui-sans-serif, system-ui, sans-serif;
-    font-weight: 800;
-    text-transform: uppercase;
-    letter-spacing: -0.04em;
-    line-height: 0.9;
-    font-size: clamp(2rem, 4.6vw, 3.4rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.02;
+    font-size: clamp(1.6rem, 3.1vw, 2.4rem);
   }
 
   .brut {

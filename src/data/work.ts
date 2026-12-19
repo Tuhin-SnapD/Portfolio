@@ -22,6 +22,7 @@ export type ProjectCard = {
   url: string
   caseStudy?: string
   status?: ProjectStatus
+  image?: { src: string; alt: string }
 }
 
 export type MechanismStage = {
@@ -49,6 +50,7 @@ export type CaseStudy = {
   stack: { area: string; items: string[] }[]
   statusDetail: string[]
   docs: { label: string; href: string }[]
+  image?: { src: string; alt: string }
 }
 
 const REPO = 'https://github.com/Tuhin-SnapD'
@@ -99,6 +101,10 @@ export const PROJECTS: ProjectCard[] = [
     url: `${REPO}/codemind`,
     caseStudy: '/work/codemind',
     status: { label: 'Running', tone: 'live', note: 'Live demo available' },
+    image: {
+      src: '/images/work/codemind-workbench.png',
+      alt: 'The CodeMind workbench: a repository picker with five indexed repos, a commit pin, and tabs for repository, GitHub, engineering, investigation, security and CI intelligence.',
+    },
   },
   {
     index: 'P.05',
@@ -185,6 +191,10 @@ export const CASE_STUDIES: CaseStudy[] = [
     status: { label: 'Running', tone: 'live', note: 'Phases 1-7 implemented, phase 8 partial' },
     repo: `${REPO}/codemind`,
     demo: 'https://tuhin-snapd-codemind.hf.space/',
+    image: {
+      src: '/images/work/codemind-workbench.png',
+      alt: 'The CodeMind workbench: a repository picker with five indexed repos, a commit pin, and tabs for repository, GitHub, engineering, investigation, security and CI intelligence.',
+    },
     problem: [
       'Most code assistants answer from an index of the repository and a summary of what they found. That is fine until the answer matters: you cannot check it, and a wrong answer looks exactly like a right one.',
       'CodeMind starts from the opposite position. A claim about a codebase should be checkable, so every significant answer carries its repository, commit, file, symbol and exact line range, and a citation that does not resolve is reported as a limitation instead of being smoothed over.',

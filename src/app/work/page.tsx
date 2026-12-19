@@ -2,27 +2,21 @@ import { Metadata } from 'next'
 import Link from 'next/link'
 import { ArrowUpRight } from 'lucide-react'
 import { BreadcrumbJsonLd } from '@/components/structured-data'
-import { CASE_STUDIES } from '@/data/work'
+import { WorkList } from '@/components/work-list'
+import { CASE_STUDIES, PROJECTS } from '@/data/work'
 import { SITE_URL } from '@/lib/site'
 
 export const metadata: Metadata = {
-  title: { absolute: 'Work — case studies | Tuhin Chakrabarty' },
+  title: { absolute: 'Work — every project | Tuhin Chakrabarty' },
   description:
-    'Case studies for four projects by Tuhin Chakrabarty: CodeMind, Conductor, Groundline and ModelMesh, including what each one does, how it works and its honest status.',
+    'All ten projects by Tuhin Chakrabarty: what each one does, its stack, its honest status, and a case study where one exists.',
   alternates: { canonical: '/work' },
   openGraph: {
     type: 'website',
     url: `${SITE_URL}/work`,
-    title: 'Work — case studies | Tuhin Chakrabarty',
-    description:
-      'Case studies for CodeMind, Conductor, Groundline and ModelMesh: what each does, how it works and its honest status.',
+    title: 'Work — every project | Tuhin Chakrabarty',
+    description: 'All ten projects, with what each does, its stack and its honest status.',
   },
-}
-
-const toneClass: Record<string, string> = {
-  live: 'bg-primary text-background',
-  build: 'bg-accent text-background',
-  design: 'bg-foreground text-background',
 }
 
 export default function WorkIndexPage() {
@@ -37,46 +31,51 @@ export default function WorkIndexPage() {
       <div className="section-shell">
         <header className="border-b-[3px] border-foreground pb-8">
           <p className="label text-accent">Selected work</p>
-          <h1 className="section-heading mt-4">Case studies.</h1>
+          <h1 className="mt-4 font-display text-[clamp(2.6rem,6vw,4.5rem)] font-extrabold uppercase leading-[0.88] tracking-[-0.04em]">
+            Every project.
+          </h1>
           <p className="mt-5 max-w-2xl text-[1.02rem] leading-8 text-muted-foreground">
-            Four projects, written up the way the repositories describe them. Two are design records with no code yet,
-            and they say so.
+            Ten projects, each written up the way its repository describes it. Four have a full case study; two of those
+            are design records with no code yet, and they say so.
           </p>
         </header>
 
-        <div className="mt-10 flex flex-col gap-5">
-          {CASE_STUDIES.map((study) => (
-            <Link
-              key={study.slug}
-              href={`/work/${study.slug}`}
-              className="brut group flex flex-col gap-4 bg-card p-5 transition-shadow hover:shadow-hard sm:flex-row sm:items-center sm:justify-between sm:p-6"
-            >
-              <div>
-                <div className="flex flex-wrap items-center gap-3">
-                  <span className={`label border-2 border-foreground px-1.5 py-0.5 text-[0.6rem] ${toneClass[study.status.tone]}`}>
-                    {study.status.label}
-                  </span>
-                  <span className="label text-muted-foreground">{study.kind}</span>
-                </div>
-                <h2 className="mt-2 font-display text-[1.8rem] font-extrabold uppercase leading-none tracking-[-0.03em]">
-                  {study.name}
-                </h2>
-                <p className="mt-2 max-w-xl text-[0.95rem] leading-7 text-muted-foreground">{study.tagline}</p>
-              </div>
-              <span className="label inline-flex shrink-0 items-center gap-2 border-[3px] border-foreground bg-background px-3 py-2 transition-colors group-hover:bg-primary group-hover:text-background">
-                Case study <ArrowUpRight className="h-4 w-4" />
-              </span>
-            </Link>
-          ))}
-        </div>
+        <section className="mt-12">
+          <div className="flex flex-wrap items-baseline justify-between gap-3 border-b-2 border-foreground/30 pb-3">
+            <h2 className="section-heading">All ten</h2>
+            <p className="label text-muted-foreground">Open any entry in place</p>
+          </div>
+          <div className="mt-8">
+            <WorkList projects={PROJECTS} />
+          </div>
+        </section>
 
-        <p className="mt-10 label text-muted-foreground">
-          Older work lives on the{' '}
-          <Link href="/#projects" className="text-accent underline decoration-2 underline-offset-4">
-            home page
-          </Link>
-          .
-        </p>
+        <section className="mt-16">
+          <div className="flex flex-wrap items-baseline justify-between gap-3 border-b-2 border-foreground/30 pb-3">
+            <h2 className="section-heading">Case studies</h2>
+            <p className="label text-muted-foreground">The long version</p>
+          </div>
+          <div className="mt-8 grid gap-5 sm:grid-cols-2">
+            {CASE_STUDIES.map((study) => (
+              <Link
+                key={study.slug}
+                href={`/work/${study.slug}`}
+                className="brut group flex flex-col justify-between gap-4 bg-card p-5 transition-shadow hover:shadow-hard"
+              >
+                <div>
+                  <span className="label text-muted-foreground">{study.kind}</span>
+                  <h3 className="mt-2 font-display text-[1.35rem] font-extrabold uppercase leading-none tracking-[-0.02em]">
+                    {study.name}
+                  </h3>
+                  <p className="mt-2 text-[0.92rem] leading-6 text-muted-foreground">{study.tagline}</p>
+                </div>
+                <span className="label inline-flex items-center gap-2 text-accent">
+                  Read the case study <ArrowUpRight className="h-4 w-4" />
+                </span>
+              </Link>
+            ))}
+          </div>
+        </section>
       </div>
     </main>
   )
