@@ -26,7 +26,7 @@ export function WorkList({ projects }: { projects: ProjectCard[] }) {
               aria-expanded={isOpen}
               aria-controls={`case-${project.index}`}
               onClick={() => setOpen(isOpen ? null : project.index)}
-              className="flex w-full flex-col gap-4 p-5 text-left transition-colors hover:bg-secondary/60 sm:flex-row sm:items-start sm:gap-7 sm:p-6"
+              className="relative flex w-full flex-col gap-4 p-5 text-left transition-colors hover:bg-secondary/60 sm:flex-row sm:items-start sm:gap-7 sm:p-6"
             >
               <span className="label shrink-0 self-start border-[3px] border-foreground bg-background px-2 py-1 text-accent">
                 {project.index}
@@ -54,9 +54,9 @@ export function WorkList({ projects }: { projects: ProjectCard[] }) {
                 </span>
               </span>
 
-              <span className="label inline-flex shrink-0 items-center gap-2 self-start border-[3px] border-foreground bg-background px-3 py-2">
+              <span className="label absolute right-4 top-4 inline-flex shrink-0 items-center gap-2 border-[3px] border-foreground bg-background px-3 py-2 sm:static">
                 {isOpen ? <Minus className="h-3.5 w-3.5" /> : <Plus className="h-3.5 w-3.5" />}
-                {isOpen ? 'Close' : 'Open'}
+                <span aria-hidden="true">{isOpen ? 'Open' : 'Closed'}</span>
               </span>
             </button>
 
@@ -66,7 +66,12 @@ export function WorkList({ projects }: { projects: ProjectCard[] }) {
                 <p className="mt-3 max-w-3xl text-[1.02rem] leading-8">{project.build}</p>
                 {project.image && (
                   <figure className="brut mt-5 bg-card p-2 shadow-hard">
-                    <div className="relative aspect-[16/10] overflow-hidden bg-secondary">
+                    {project.imageMobile ? (
+                      <div className="relative aspect-[3/4] overflow-hidden bg-secondary sm:hidden">
+                        <Image src={project.imageMobile.src} alt={project.imageMobile.alt} fill sizes="92vw" className="object-cover object-top" />
+                      </div>
+                    ) : null}
+                    <div className={project.imageMobile ? 'relative hidden aspect-[16/10] overflow-hidden bg-secondary sm:block' : 'relative aspect-[16/10] overflow-hidden bg-secondary'}>
                       <Image src={project.image.src} alt={project.image.alt} fill sizes="(max-width: 1024px) 92vw, 900px" className="object-cover object-top" />
                     </div>
                   </figure>

@@ -23,6 +23,7 @@ export type ProjectCard = {
   caseStudy?: string
   status?: ProjectStatus
   image?: { src: string; alt: string }
+  imageMobile?: { src: string; alt: string }
 }
 
 export type MechanismStage = {
@@ -51,6 +52,7 @@ export type CaseStudy = {
   statusDetail: string[]
   docs: { label: string; href: string }[]
   image?: { src: string; alt: string }
+  imageMobile?: { src: string; alt: string }
 }
 
 const REPO = 'https://github.com/Tuhin-SnapD'
@@ -103,6 +105,10 @@ export const PROJECTS: ProjectCard[] = [
     status: { label: 'Running', tone: 'live', note: 'Live demo available' },
     image: {
       src: '/images/work/codemind-workbench.png',
+      alt: 'The CodeMind workbench: a repository picker with five indexed repos, a commit pin, and tabs for repository, GitHub, engineering, investigation, security and CI intelligence.',
+    },
+    imageMobile: {
+      src: '/images/work/codemind-workbench-390.png',
       alt: 'The CodeMind workbench: a repository picker with five indexed repos, a commit pin, and tabs for repository, GitHub, engineering, investigation, security and CI intelligence.',
     },
   },
@@ -194,6 +200,10 @@ export const CASE_STUDIES: CaseStudy[] = [
     image: {
       src: '/images/work/codemind-workbench.png',
       alt: 'The CodeMind workbench: a repository picker with five indexed repos, a commit pin, and tabs for repository, GitHub, engineering, investigation, security and CI intelligence.',
+    },
+    imageMobile: {
+      src: '/images/work/codemind-workbench-390.png',
+      alt: 'The CodeMind workbench on a phone: the repo picker, commit pin and workspace tabs, stacked for a narrow screen.',
     },
     problem: [
       'Most code assistants answer from an index of the repository and a summary of what they found. That is fine until the answer matters: you cannot check it, and a wrong answer looks exactly like a right one.',
