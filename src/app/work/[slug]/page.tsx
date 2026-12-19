@@ -114,12 +114,18 @@ export default function CaseStudyPage({ params }: Params) {
 
           {study.image && (
             <figure className="brut mt-8 bg-card p-2.5 shadow-hard">
-              <div className="relative aspect-[16/10] overflow-hidden bg-secondary">
+              {study.imageMobile ? (
+                <div className="relative aspect-[3/4] overflow-hidden bg-secondary sm:hidden">
+                  <Image src={study.imageMobile.src} alt={study.imageMobile.alt} fill sizes="92vw" className="object-cover object-top" />
+                </div>
+              ) : null}
+              <div className={study.imageMobile ? 'relative hidden aspect-[16/10] overflow-hidden bg-secondary sm:block' : 'relative aspect-[16/10] overflow-hidden bg-secondary'}>
                 <Image src={study.image.src} alt={study.image.alt} fill sizes="(max-width: 1024px) 92vw, 1100px" className="object-cover object-top" />
               </div>
               <figcaption className="mt-2.5 flex items-center justify-between gap-3 border-t-[3px] border-foreground pt-2.5 font-mono text-[0.68rem] leading-5 tracking-[0.06em] text-muted-foreground">
                 <span className="uppercase tracking-[0.16em] text-foreground">{study.name}, running</span>
-                <span>{study.demo?.replace('https://', '')}</span>
+                <span className="hidden truncate sm:inline">{study.demo?.replace('https://', '')}</span>
+                <span className="uppercase tracking-[0.16em] sm:hidden">Live</span>
               </figcaption>
             </figure>
           )}
