@@ -20,7 +20,7 @@
     "next-themes": "^0.2.1",
     "react": "^18",
     "react-dom": "^18",
-    "react-hook-form": "^7.48.2",
+    "react-hook-form": "^7.93.0",
     "react-hot-toast": "^2.4.1",
     "remark": "^15.0.1",
     "remark-gfm": "^4.0.1",
