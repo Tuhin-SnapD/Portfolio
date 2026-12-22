@@ -1,0 +1,11 @@
+node_modules
+.next
+out
+build
+public
+package-lock.json
+*.pdf
+*.md
+src/data/github-posts.json
+.github/workflows/central-ci.yml
+.github/dependabot.yml
