@@ -28,31 +28,29 @@ export type BlogPostMeta = Omit<BlogPost, 'content'>
 
 const posts = (postsData as BlogPost[]).slice().sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0))
 
-const editCopy = (value: string) => value
-  .replace(/\bunlock(?:s|ed|ing)?\b/gi, 'explore')
-  .replace(/\bempower(?:s|ed|ing)?\b/gi, 'help')
-  .replace(/\bseamless(?:ly)?\b/gi, 'direct')
-  .replace(/\bleverage(?:s|d)?\b/gi, 'use')
-  .replace(/\bstreamline(?:s|d|ing)?\b/gi, 'simplify')
-  .replace(/\brobust(?:ly)?\b/gi, 'reliable')
-  .replace(/\bcutting-edge\b/gi, 'current')
-  .replace(/\belevate(?:s|d)?\b/gi, 'improve')
-  .replace(/\bharness(?:es|ed)?\b/gi, 'use')
-  .replace(/\bdelve(?:s|d|ing)?\b/gi, 'examine')
+const editCopy = (value: string) =>
+  value
+    .replace(/\bunlock(?:s|ed|ing)?\b/gi, 'explore')
+    .replace(/\bempower(?:s|ed|ing)?\b/gi, 'help')
+    .replace(/\bseamless(?:ly)?\b/gi, 'direct')
+    .replace(/\bleverage(?:s|d)?\b/gi, 'use')
+    .replace(/\bstreamline(?:s|d|ing)?\b/gi, 'simplify')
+    .replace(/\brobust(?:ly)?\b/gi, 'reliable')
+    .replace(/\bcutting-edge\b/gi, 'current')
+    .replace(/\belevate(?:s|d)?\b/gi, 'improve')
+    .replace(/\bharness(?:es|ed)?\b/gi, 'use')
+    .replace(/\bdelve(?:s|d|ing)?\b/gi, 'examine')
 
 const removeDecorativeEmoji = (value: string) =>
   value.replace(
     /(?:[\uD83C-\uDBFF][\uDC00-\uDFFF]|[\u2600-\u27BF])(?:\uFE0F|\uFE0E)?(?:\u200D(?:[\uD83C-\uDBFF][\uDC00-\uDFFF]|[\u2600-\u27BF])(?:\uFE0F|\uFE0E)?)*/g,
-    ''
+    '',
   )
 
 const cleanDisplayCopy = (value: string) => removeDecorativeEmoji(editCopy(value))
 
 const oneSentence = (value: string) => {
-  const protectedText = value.replace(
-    /\b(e\.g|i\.e|etc|mr|mrs|ms|dr|vs|u\.s|u\.k)\./gi,
-    '$1\uE000'
-  )
+  const protectedText = value.replace(/\b(e\.g|i\.e|etc|mr|mrs|ms|dr|vs|u\.s|u\.k)\./gi, '$1\uE000')
   const firstSentence = protectedText.match(/^[\s\S]*?[.!?](?=\s|$)/)?.[0] ?? protectedText
   return firstSentence.replace(/\uE000/g, '.').trim()
 }
@@ -111,26 +109,27 @@ function mapOutsideCode(markdown: string, transform: (chunk: string) => string):
 function absolutizeUrls(markdown: string, repo: string): string {
   const toRaw = (path: string) =>
     `https://raw.githubusercontent.com/${OWNER}/${repo}/HEAD/${path.replace(/^\.?\//, '')}`
-  const toBlob = (path: string) =>
-    `https://github.com/${OWNER}/${repo}/blob/HEAD/${path.replace(/^\.?\//, '')}`
+  const toBlob = (path: string) => `https://github.com/${OWNER}/${repo}/blob/HEAD/${path.replace(/^\.?\//, '')}`
 
   return mapOutsideCode(markdown, (chunk) => {
     const withImages = chunk.replace(
       /(!\[[^\]]*\]\()([^)\s]+)((?:\s+"[^"]*")?\))/g,
-      (match, open: string, url: string, close: string) =>
-        `${open}${isExternal(url) ? url : toRaw(url)}${close}`
+      (match, open: string, url: string, close: string) => `${open}${isExternal(url) ? url : toRaw(url)}${close}`,
     )
 
     return withImages.replace(
       /(^|[^!])(\[[^\]]*\]\()([^)\s]+)((?:\s+"[^"]*")?\))/g,
       (match, prefix: string, open: string, url: string, close: string) =>
-        `${prefix}${open}${isExternal(url) ? url : toBlob(url)}${close}`
+        `${prefix}${open}${isExternal(url) ? url : toBlob(url)}${close}`,
     )
   })
 }
 
 function normalizeHeadingTitle(rawTitle: string): string {
-  let title = rawTitle.trim().replace(/^\*{1,2}(.+?)\*{1,2}$/, '$1').trim()
+  let title = rawTitle
+    .trim()
+    .replace(/^\*{1,2}(.+?)\*{1,2}$/, '$1')
+    .trim()
   title = title.replace(/^(?:[^\w\s]+\s*)+/, '').trim()
   title = title.replace(/^\*{1,2}(.+?)\*{1,2}$/, '$1').trim()
 
@@ -159,12 +158,12 @@ function normalizeHeadingTitle(rawTitle: string): string {
 function normalizeHeadings(markdown: string): string {
   const atxHeadings = markdown.replace(
     /^([ \t]{0,3}#{1,6}[ \t]+)(.+)$/gm,
-    (_line, prefix: string, rawTitle: string) => `${prefix}${normalizeHeadingTitle(rawTitle)}`
+    (_line, prefix: string, rawTitle: string) => `${prefix}${normalizeHeadingTitle(rawTitle)}`,
   )
 
   return atxHeadings.replace(
     /^([^\n]+)\n([=-]{2,})[ \t]*$/gm,
-    (_heading, rawTitle: string, underline: string) => `${normalizeHeadingTitle(rawTitle)}\n${underline}`
+    (_heading, rawTitle: string, underline: string) => `${normalizeHeadingTitle(rawTitle)}\n${underline}`,
   )
 }
 

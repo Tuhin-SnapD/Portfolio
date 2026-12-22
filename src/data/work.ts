@@ -62,8 +62,7 @@ export const PROJECTS: ProjectCard[] = [
     index: 'P.01',
     title: 'ShardX',
     kind: 'Search infrastructure',
-    problem:
-      'Search breaks down differently at scale: one index, one node, one failure domain stops being enough.',
+    problem: 'Search breaks down differently at scale: one index, one node, one failure domain stops being enough.',
     build:
       'A distributed search engine written in Go, built around sharding, replicated indexing, and fault-tolerant query fan-out across nodes.',
     stack: ['Go', 'Sharding', 'Replication', 'Distributed indexing'],
@@ -73,8 +72,7 @@ export const PROJECTS: ProjectCard[] = [
     index: 'P.02',
     title: 'Paisa-rs',
     kind: 'Payments ledger engineering',
-    problem:
-      'Money systems need to answer one question perfectly: what happened, exactly, and in what order.',
+    problem: 'Money systems need to answer one question perfectly: what happened, exactly, and in what order.',
     build:
       'Ingests payment events from multiple sources, normalizes them, and records them in an immutable double-entry ledger. Reconciles gateway transactions against bank settlements, flags discrepancies, and supports deterministic replay of financial history.',
     stack: ['Rust', 'Double-entry ledger', 'Reconciliation', 'Event ingestion'],
@@ -95,8 +93,7 @@ export const PROJECTS: ProjectCard[] = [
     index: 'P.04',
     title: 'CodeMind',
     kind: 'Developer tooling',
-    problem:
-      'Questions about a codebase should have answers tied to exact source, not guesses.',
+    problem: 'Questions about a codebase should have answers tied to exact source, not guesses.',
     build:
       'A code intelligence service that ingests Git repositories into a commit-pinned model of files, symbols, and relationships, using Tree-sitter parsing for syntax-aware analysis over real code.',
     stack: ['Python', 'FastAPI', 'Tree-sitter', 'Qdrant'],
@@ -116,8 +113,7 @@ export const PROJECTS: ProjectCard[] = [
     index: 'P.05',
     title: 'PricePilot',
     kind: 'Pricing & forecasting',
-    problem:
-      'A price recommendation nobody can explain is a recommendation nobody trusts.',
+    problem: 'A price recommendation nobody can explain is a recommendation nobody trusts.',
     build:
       'A pricing dashboard that combines demand forecasts, price elasticity, inventory constraints, and A/B simulations, and explains each recommendation it makes.',
     stack: ['Python', 'Django', 'React', 'TypeScript'],
@@ -127,8 +123,7 @@ export const PROJECTS: ProjectCard[] = [
     index: 'P.06',
     title: 'NewsMelt',
     kind: 'News analysis',
-    problem:
-      'One story is rarely one story · related coverage is scattered and hard to read as a whole.',
+    problem: 'One story is rarely one story · related coverage is scattered and hard to read as a whole.',
     build:
       'A news research tool that groups related stories and brings topic summaries and network visualisations into one workspace.',
     stack: ['Python', 'spaCy', 'NetworkX', 'PyTorch'],
@@ -138,8 +133,7 @@ export const PROJECTS: ProjectCard[] = [
     index: 'P.07',
     title: 'Smart Todo Assistant',
     kind: 'AI-assisted task management',
-    problem:
-      'Task lists fail at the typing stage: nobody wants to structure a task by hand.',
+    problem: 'Task lists fail at the typing stage: nobody wants to structure a task by hand.',
     build:
       'An AI-first task manager that parses natural language into structured, multi-step workflows via LLaMA models on Hugging Face Inference API. Flask backend with stateless JWT auth, Google OAuth and Email OTP, and a React UI.',
     stack: ['Python', 'Flask', 'React', 'LLaMA'],
@@ -316,7 +310,10 @@ export const CASE_STUDIES: CaseStudy[] = [
     docs: [
       { label: 'README', href: `${REPO}/conductor#readme` },
       { label: 'System architecture', href: `${REPO}/conductor/blob/main/docs/architecture/CON-ARCH-001.md` },
-      { label: 'Review of the architecture', href: `${REPO}/conductor/blob/main/docs/architecture/CON-ARCH-001-REVIEW.md` },
+      {
+        label: 'Review of the architecture',
+        href: `${REPO}/conductor/blob/main/docs/architecture/CON-ARCH-001-REVIEW.md`,
+      },
       { label: 'Product decisions', href: `${REPO}/conductor/blob/main/docs/decisions/CON-DEC-001.md` },
       { label: 'Fifteen decision records', href: `${REPO}/conductor/tree/main/docs/adr` },
     ],

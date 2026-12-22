@@ -20,9 +20,9 @@ const nextConfig = {
           outputPath: 'static/files',
         },
       },
-    });
-    return config;
+    })
+    return config
   },
-};
+}
 
-module.exports = nextConfig; 
+module.exports = nextConfig

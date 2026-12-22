@@ -56,8 +56,7 @@ export function personSchema(): Json {
       '@type': 'Occupation',
       name: 'Software Engineer',
       occupationalCategory: '15-1252.00',
-      skills:
-        'Python, AWS, Kubernetes, Kafka, PostgreSQL, distributed systems, payments infrastructure',
+      skills: 'Python, AWS, Kubernetes, Kafka, PostgreSQL, distributed systems, payments infrastructure',
     },
     knowsLanguage: ['English', 'Hindi', 'Bengali'],
     knowsAbout: PERSON_KNOWS_ABOUT,
@@ -159,8 +158,6 @@ export function blogPostingSchema(post: {
 export function WebsiteJsonLd() {
   return <JsonLd data={websiteSchema()} />
 }
-
-
 
 export function BreadcrumbJsonLd({ trail }: { trail: { name: string; path: string }[] }) {
   return <JsonLd data={breadcrumbSchema(trail)} />

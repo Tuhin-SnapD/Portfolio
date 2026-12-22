@@ -29,7 +29,8 @@ const apiHeaders = {
 
 /* ------------------------------------------------------------------ helpers */
 
-const EMOJI = /[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\u{2190}-\u{21FF}\u{FE0F}\u{20E3}\u{200D}\u{2700}-\u{27BF}]/gu
+const EMOJI =
+  /[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\u{2190}-\u{21FF}\u{FE0F}\u{20E3}\u{200D}\u{2700}-\u{27BF}]/gu
 
 function stripFormatting(text = '') {
   return text
@@ -117,31 +118,163 @@ function firstParagraph(markdown) {
 const CATEGORY_RULES = [
   {
     name: 'AI/ML & Data Science',
-    keywords: ['machine learning', 'deep learning', 'neural', 'cnn', 'rnn', 'lstm', 'bert', 'bart', 'pegasus', 'transformer', 'nlp', 'natural language', 'computer vision', 'opencv', 'tensorflow', 'pytorch', 'keras', 'summariz', 'summaris', 'sentiment', 'emotion', 'recommendation', 'model', 'data science', 'face', 'ocr', 'prediction'],
+    keywords: [
+      'machine learning',
+      'deep learning',
+      'neural',
+      'cnn',
+      'rnn',
+      'lstm',
+      'bert',
+      'bart',
+      'pegasus',
+      'transformer',
+      'nlp',
+      'natural language',
+      'computer vision',
+      'opencv',
+      'tensorflow',
+      'pytorch',
+      'keras',
+      'summariz',
+      'summaris',
+      'sentiment',
+      'emotion',
+      'recommendation',
+      'model',
+      'data science',
+      'face',
+      'ocr',
+      'prediction',
+    ],
   },
   {
     name: 'DevOps & Cloud',
-    keywords: ['kubernetes', 'docker', 'terraform', 'devops', 'aws', 'cloud', 'ci/cd', 'jenkins', 'infrastructure', 'provision', 'self-healing', 'monitor', 'observability', 'automation toolkit', 'bash scripts', 'deploy'],
+    keywords: [
+      'kubernetes',
+      'docker',
+      'terraform',
+      'devops',
+      'aws',
+      'cloud',
+      'ci/cd',
+      'jenkins',
+      'infrastructure',
+      'provision',
+      'self-healing',
+      'monitor',
+      'observability',
+      'automation toolkit',
+      'bash scripts',
+      'deploy',
+    ],
   },
   {
     name: 'Backend & APIs',
-    keywords: ['flask', 'django', 'fastapi', 'express', 'tornado', 'rest', 'api', 'backend', 'server', 'node.js', 'socket.io', 'celery', 'jwt', 'authentication', 'oauth', 'microservice', 'mongoose', 'crud'],
+    keywords: [
+      'flask',
+      'django',
+      'fastapi',
+      'express',
+      'tornado',
+      'rest',
+      'api',
+      'backend',
+      'server',
+      'node.js',
+      'socket.io',
+      'celery',
+      'jwt',
+      'authentication',
+      'oauth',
+      'microservice',
+      'mongoose',
+      'crud',
+    ],
   },
   {
     name: 'Frontend & UI',
-    keywords: ['react', 'angular', 'vue', 'next.js', 'tailwind', 'bootstrap', 'css', 'frontend', 'vite', 'astro', 'redux', 'styled-components', 'scss', 'responsive', 'landing page', 'website'],
+    keywords: [
+      'react',
+      'angular',
+      'vue',
+      'next.js',
+      'tailwind',
+      'bootstrap',
+      'css',
+      'frontend',
+      'vite',
+      'astro',
+      'redux',
+      'styled-components',
+      'scss',
+      'responsive',
+      'landing page',
+      'website',
+    ],
   },
   {
     name: 'Systems & Security',
-    keywords: ['c++', 'c#', 'intrusion', 'detection', 'blockchain', 'steganography', 'security', 'cryptograph', 'benchmark', 'scheduling', 'algorithm', 'dsa', 'data structures', 'interview', 'operating system', 'go ', 'golang', 'tamper', 'anomaly'],
+    keywords: [
+      'c++',
+      'c#',
+      'intrusion',
+      'detection',
+      'blockchain',
+      'steganography',
+      'security',
+      'cryptograph',
+      'benchmark',
+      'scheduling',
+      'algorithm',
+      'dsa',
+      'data structures',
+      'interview',
+      'operating system',
+      'go ',
+      'golang',
+      'tamper',
+      'anomaly',
+    ],
   },
   {
     name: 'Data & Analytics',
-    keywords: ['pandas', 'numpy', 'analytics', 'analysis', 'visualization', 'dashboard', 'tableau', 'power bi', 'budget', 'inventory', 'crawler', 'crawling', 'scraping', 'news', 'report', 'jupyter', 'notebook'],
+    keywords: [
+      'pandas',
+      'numpy',
+      'analytics',
+      'analysis',
+      'visualization',
+      'dashboard',
+      'tableau',
+      'power bi',
+      'budget',
+      'inventory',
+      'crawler',
+      'crawling',
+      'scraping',
+      'news',
+      'report',
+      'jupyter',
+      'notebook',
+    ],
   },
   {
     name: 'Full-Stack Applications',
-    keywords: ['full-stack', 'fullstack', 'mern', 'mean', 'e-commerce', 'management system', 'portal', 'tracker', 'banking', 'inventory manager', 'dashboard app', 'system'],
+    keywords: [
+      'full-stack',
+      'fullstack',
+      'mern',
+      'mean',
+      'e-commerce',
+      'management system',
+      'portal',
+      'tracker',
+      'banking',
+      'inventory manager',
+      'dashboard app',
+      'system',
+    ],
   },
 ]
 
@@ -184,7 +317,7 @@ async function listRepos() {
   const repos = []
   for (let page = 1; page <= 5; page += 1) {
     const batch = await fetchJson(
-      `https://api.github.com/users/${OWNER}/repos?per_page=100&page=${page}&sort=pushed&type=owner`
+      `https://api.github.com/users/${OWNER}/repos?per_page=100&page=${page}&sort=pushed&type=owner`,
     )
     repos.push(...batch)
     if (batch.length < 100) break
@@ -210,7 +343,11 @@ async function main() {
   const candidates = repos
     .filter((repo) => !repo.fork && !repo.archived)
     .filter((repo) => repo.name.toLowerCase() !== OWNER.toLowerCase())
-    .filter((repo) => !repo.name.toLowerCase().endsWith('.github.io') || repo.name.toLowerCase() === `${OWNER.toLowerCase()}.github.io`)
+    .filter(
+      (repo) =>
+        !repo.name.toLowerCase().endsWith('.github.io') ||
+        repo.name.toLowerCase() === `${OWNER.toLowerCase()}.github.io`,
+    )
 
   const posts = []
   for (const repo of candidates) {
