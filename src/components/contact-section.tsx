@@ -5,14 +5,14 @@ import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
 import { toast } from 'react-hot-toast'
-import { ArrowUpRight, Download, Github, Linkedin, Mail, Send } from 'lucide-react'
-import { HackerRankIcon } from '@/components/icons'
+import { ArrowUpRight, Download, Mail, Send } from 'lucide-react'
+import { GithubIcon, HackerRankIcon, LinkedinIcon } from '@/components/icons'
 import { sendContactMessage, CONTACT_TO_EMAIL } from '@/lib/contact'
 
 const channels = [
   { label: 'tuhinchakrabarty14@gmail.com', href: 'mailto:tuhinchakrabarty14@gmail.com', icon: Mail, note: 'fastest' },
-  { label: 'GitHub', href: 'https://github.com/Tuhin-SnapD', icon: Github, note: 'code' },
-  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/tuhin-chakrabarty-1074aa19b/', icon: Linkedin, note: 'profile' },
+  { label: 'GitHub', href: 'https://github.com/Tuhin-SnapD', icon: GithubIcon, note: 'code' },
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/tuhin-chakrabarty-1074aa19b/', icon: LinkedinIcon, note: 'profile' },
   { label: 'HackerRank', href: 'https://www.hackerrank.com/profile/tuhinchakrabart1', icon: HackerRankIcon, note: 'practice' },
   { label: 'Resume', href: '/Tuhin_Chakrabarty_Resume.pdf', icon: Download, note: 'pdf', download: true },
 ]

@@ -1,10 +1,10 @@
 import Link from 'next/link'
-import { ArrowUpRight, Github, Linkedin, Mail } from 'lucide-react'
-import { HackerRankIcon } from '@/components/icons'
+import { ArrowUpRight, Mail } from 'lucide-react'
+import { GithubIcon, HackerRankIcon, LinkedinIcon } from '@/components/icons'
 
 const profiles = [
-  { label: 'GitHub', href: 'https://github.com/Tuhin-SnapD', icon: Github },
-  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/tuhin-chakrabarty-1074aa19b/', icon: Linkedin },
+  { label: 'GitHub', href: 'https://github.com/Tuhin-SnapD', icon: GithubIcon },
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/tuhin-chakrabarty-1074aa19b/', icon: LinkedinIcon },
   { label: 'HackerRank', href: 'https://www.hackerrank.com/profile/tuhinchakrabart1', icon: HackerRankIcon },
   { label: 'Email', href: 'mailto:tuhinchakrabarty14@gmail.com', icon: Mail },
 ]

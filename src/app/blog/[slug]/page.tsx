@@ -1,9 +1,10 @@
 import { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
-import { ArrowLeft, ArrowUpRight, Calendar, Clock, FileCode2, Github, Star } from 'lucide-react'
+import { ArrowLeft, ArrowUpRight, Calendar, Clock, FileCode2, Star } from 'lucide-react'
 import { getAllPosts, getPostBySlug, getRelatedPosts, markdownToHtml } from '@/lib/blog'
 import { BlogPostingJsonLd, BreadcrumbJsonLd } from '@/components/structured-data'
+import { GithubIcon } from '@/components/icons'
 
 const MAX_SEARCH_TITLE_LENGTH = 60
 const MAX_SEARCH_DESCRIPTION_LENGTH = 160
@@ -75,7 +76,7 @@ export default async function BlogPostPage({ params }: { params: { slug: string 
             <div className="prose mt-6 max-w-none prose-headings:scroll-mt-24 prose-headings:font-display prose-headings:font-normal prose-a:text-primary prose-img:rounded-sm prose-pre:bg-secondary prose-p:leading-8 prose-li:leading-8" dangerouslySetInnerHTML={{ __html: html }} />
           
           <div className="mt-10 border-t border-border pt-7">
-            <a className="text-link" href={post.repoUrl} target="_blank" rel="noopener noreferrer"><Github className="h-4 w-4" /> View source on GitHub <ArrowUpRight className="h-4 w-4" /></a>
+            <a className="text-link" href={post.repoUrl} target="_blank" rel="noopener noreferrer"><GithubIcon className="h-4 w-4" /> View source on GitHub <ArrowUpRight className="h-4 w-4" /></a>
           </div>
         </article>
 
