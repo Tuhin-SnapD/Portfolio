@@ -7,19 +7,16 @@ import { Analytics } from '@/components/analytics'
 import { Header } from '@/components/header'
 import { Footer } from '@/components/footer'
 import { WebsiteJsonLd } from '@/components/structured-data'
-import {
-  PERSON,
-  SITE_DESCRIPTION,
-  SITE_KEYWORDS,
-  SITE_NAME,
-  SITE_TITLE,
-  SITE_URL,
-  absoluteUrl,
-} from '@/lib/site'
+import { PERSON, SITE_DESCRIPTION, SITE_KEYWORDS, SITE_NAME, SITE_TITLE, SITE_URL, absoluteUrl } from '@/lib/site'
 
 const display = Archivo({ subsets: ['latin'], variable: '--font-display', display: 'swap' })
 const body = Inter({ subsets: ['latin'], variable: '--font-body', display: 'swap' })
-const mono = JetBrains_Mono({ subsets: ['latin'], weight: ['400', '500', '700'], variable: '--font-mono', display: 'swap' })
+const mono = JetBrains_Mono({
+  subsets: ['latin'],
+  weight: ['400', '500', '700'],
+  variable: '--font-mono',
+  display: 'swap',
+})
 
 const googleSiteVerification = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
 
@@ -87,11 +84,7 @@ export const viewport: Viewport = {
   initialScale: 1,
 }
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode
-}) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${display.variable} ${body.variable} ${mono.variable}`} suppressHydrationWarning>
       <head>
@@ -100,7 +93,12 @@ export default function RootLayout({
         <link rel="me" href={PERSON.linkedin} />
         <link rel="me" href={PERSON.hackerrank} />
         <link rel="author" href={SITE_URL} />
-        <link rel="alternate" type="application/pdf" href={absoluteUrl(PERSON.resume)} title="Tuhin Chakrabarty - Resume (PDF)" />
+        <link
+          rel="alternate"
+          type="application/pdf"
+          href={absoluteUrl(PERSON.resume)}
+          title="Tuhin Chakrabarty - Resume (PDF)"
+        />
       </head>
       <body className="overflow-x-hidden bg-background text-foreground">
         <WebsiteJsonLd />

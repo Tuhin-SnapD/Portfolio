@@ -113,10 +113,10 @@ export default function AboutPage() {
             <h2 className="mt-12 text-2xl">How I work.</h2>
             <p className="mt-4 leading-8 text-muted-foreground">
               My default stack is Python with FastAPI, Django or Flask, then Kafka, Redis, PostgreSQL, Docker,
-              Kubernetes and AWS, with React and Next.js when something needs a face. I care more about whether a
-              system can be reasoned about at 2am than about how clever it looks in a design review. That usually means
-              boring choices made deliberately: one obvious way for an event to be written, one place where money
-              moves, replay instead of guesswork when something looks wrong.
+              Kubernetes and AWS, with React and Next.js when something needs a face. I care more about whether a system
+              can be reasoned about at 2am than about how clever it looks in a design review. That usually means boring
+              choices made deliberately: one obvious way for an event to be written, one place where money moves, replay
+              instead of guesswork when something looks wrong.
             </p>
             <p className="mt-4 leading-8 text-muted-foreground">
               I write things down. When I ship something non-obvious I usually write about how it works, because the
@@ -132,13 +132,13 @@ export default function AboutPage() {
             </p>
             <p className="mt-4 leading-8 text-muted-foreground">
               I also build things to learn a shape of problem I have not worked on before. ShardX is a distributed
-              search engine in Go, built around sharding, replicated indexing and fault-tolerant query fan-out.
-              Paisa-rs is a payments ledger in Rust with an immutable double-entry core, gateway reconciliation against
-              bank settlements, and deterministic replay of financial history. CodeMind pins a Git repository to a
-              commit and answers questions about files, symbols and relationships with Tree-sitter parsing, so the
-              answer points at exact source instead of a guess. ReconAI and PricePilot were the same instinct in
-              different domains: a system should be able to explain its own decisions. NewsMelt and Smart Todo were
-              earlier experiments with NLP that taught me how much of that work is data cleaning.
+              search engine in Go, built around sharding, replicated indexing and fault-tolerant query fan-out. Paisa-rs
+              is a payments ledger in Rust with an immutable double-entry core, gateway reconciliation against bank
+              settlements, and deterministic replay of financial history. CodeMind pins a Git repository to a commit and
+              answers questions about files, symbols and relationships with Tree-sitter parsing, so the answer points at
+              exact source instead of a guess. ReconAI and PricePilot were the same instinct in different domains: a
+              system should be able to explain its own decisions. NewsMelt and Smart Todo were earlier experiments with
+              NLP that taught me how much of that work is data cleaning.
             </p>
 
             <h2 className="mt-12 text-2xl">What I&apos;m doing now.</h2>

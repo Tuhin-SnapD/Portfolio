@@ -24,10 +24,38 @@ export function Footer() {
             </p>
           </div>
           <ul className="flex flex-wrap items-center gap-x-5 gap-y-1">
-            <li><Link href="/about" className="label inline-flex min-h-11 items-center text-muted-foreground transition-colors hover:text-accent">About</Link></li>
-            <li><Link href="/work" className="label inline-flex min-h-11 items-center text-muted-foreground transition-colors hover:text-accent">Work</Link></li>
-            <li><Link href="/resume" className="label inline-flex min-h-11 items-center text-muted-foreground transition-colors hover:text-accent">Resume</Link></li>
-            <li><Link href="/blog" className="label inline-flex min-h-11 items-center text-muted-foreground transition-colors hover:text-accent">Writing</Link></li>
+            <li>
+              <Link
+                href="/about"
+                className="label inline-flex min-h-11 items-center text-muted-foreground transition-colors hover:text-accent"
+              >
+                About
+              </Link>
+            </li>
+            <li>
+              <Link
+                href="/work"
+                className="label inline-flex min-h-11 items-center text-muted-foreground transition-colors hover:text-accent"
+              >
+                Work
+              </Link>
+            </li>
+            <li>
+              <Link
+                href="/resume"
+                className="label inline-flex min-h-11 items-center text-muted-foreground transition-colors hover:text-accent"
+              >
+                Resume
+              </Link>
+            </li>
+            <li>
+              <Link
+                href="/blog"
+                className="label inline-flex min-h-11 items-center text-muted-foreground transition-colors hover:text-accent"
+              >
+                Writing
+              </Link>
+            </li>
             {profiles.map(({ label, href, icon: Icon }) => (
               <li key={label}>
                 <a

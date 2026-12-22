@@ -44,10 +44,16 @@ export function AboutSection() {
               systems I build actually work. There is usually a side project in Go, Rust or Python on the stove.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <Link href="/about" className="push brut inline-flex min-h-11 items-center gap-2 bg-card px-4 label text-foreground transition-colors hover:bg-primary hover:text-background">
+              <Link
+                href="/about"
+                className="push brut inline-flex min-h-11 items-center gap-2 bg-card px-4 label text-foreground transition-colors hover:bg-primary hover:text-background"
+              >
                 More about me <ArrowUpRight className="h-3.5 w-3.5" />
               </Link>
-              <Link href="/resume" className="push brut inline-flex min-h-11 items-center gap-2 bg-card px-4 label text-foreground transition-colors hover:bg-primary hover:text-background">
+              <Link
+                href="/resume"
+                className="push brut inline-flex min-h-11 items-center gap-2 bg-card px-4 label text-foreground transition-colors hover:bg-primary hover:text-background"
+              >
                 Full resume <ArrowUpRight className="h-3.5 w-3.5" />
               </Link>
             </div>

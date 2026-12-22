@@ -36,7 +36,9 @@ export function WorkList({ projects }: { projects: ProjectCard[] }) {
                 <span className="flex flex-wrap items-center gap-3">
                   <span className="label text-muted-foreground">{project.kind}</span>
                   {project.status && (
-                    <span className={`label border-2 border-foreground px-1.5 py-0.5 text-[0.6rem] ${toneClass[project.status.tone]}`}>
+                    <span
+                      className={`label border-2 border-foreground px-1.5 py-0.5 text-[0.6rem] ${toneClass[project.status.tone]}`}
+                    >
                       {project.status.label}
                     </span>
                   )}
@@ -44,7 +46,9 @@ export function WorkList({ projects }: { projects: ProjectCard[] }) {
                 <span className="mt-2 block font-display text-[clamp(1.35rem,2.1vw,1.75rem)] font-extrabold uppercase leading-[1] tracking-[-0.02em]">
                   {project.title}
                 </span>
-                <span className="mt-3 block max-w-2xl text-[0.98rem] leading-7 text-muted-foreground">{project.problem}</span>
+                <span className="mt-3 block max-w-2xl text-[0.98rem] leading-7 text-muted-foreground">
+                  {project.problem}
+                </span>
                 <span className="mt-4 flex flex-wrap gap-2">
                   {project.stack.map((tech) => (
                     <span key={tech} className="chip">
@@ -68,11 +72,29 @@ export function WorkList({ projects }: { projects: ProjectCard[] }) {
                   <figure className="brut mt-5 bg-card p-2 shadow-hard">
                     {project.imageMobile ? (
                       <div className="relative aspect-[3/4] overflow-hidden bg-secondary sm:hidden">
-                        <Image src={project.imageMobile.src} alt={project.imageMobile.alt} fill sizes="92vw" className="object-cover object-top" />
+                        <Image
+                          src={project.imageMobile.src}
+                          alt={project.imageMobile.alt}
+                          fill
+                          sizes="92vw"
+                          className="object-cover object-top"
+                        />
                       </div>
                     ) : null}
-                    <div className={project.imageMobile ? 'relative hidden aspect-[16/10] overflow-hidden bg-secondary sm:block' : 'relative aspect-[16/10] overflow-hidden bg-secondary'}>
-                      <Image src={project.image.src} alt={project.image.alt} fill sizes="(max-width: 1024px) 92vw, 900px" className="object-cover object-top" />
+                    <div
+                      className={
+                        project.imageMobile
+                          ? 'relative hidden aspect-[16/10] overflow-hidden bg-secondary sm:block'
+                          : 'relative aspect-[16/10] overflow-hidden bg-secondary'
+                      }
+                    >
+                      <Image
+                        src={project.image.src}
+                        alt={project.image.alt}
+                        fill
+                        sizes="(max-width: 1024px) 92vw, 900px"
+                        className="object-cover object-top"
+                      />
                     </div>
                   </figure>
                 )}

@@ -1,8 +1,7 @@
 import { ImageResponse } from 'next/og'
 import { PERSON, SITE_URL } from '@/lib/site'
 
-export const alt =
-  'Tuhin Chakrabarty - Software Engineer 2 at PayU, backend and distributed systems'
+export const alt = 'Tuhin Chakrabarty - Software Engineer 2 at PayU, backend and distributed systems'
 export const size = { width: 1200, height: 630 }
 export const contentType = 'image/png'
 // node runtime's bundled @vercel/og cannot resolve its wasm binary on Windows builds
@@ -43,15 +42,11 @@ export default function OpengraphImage() {
           >
             TC
           </div>
-          <div style={{ display: 'flex', fontSize: 26, color: '#a64c31', letterSpacing: 1 }}>
-            {host}
-          </div>
+          <div style={{ display: 'flex', fontSize: 26, color: '#a64c31', letterSpacing: 1 }}>{host}</div>
         </div>
 
         <div style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
-          <div style={{ display: 'flex', fontSize: 84, fontWeight: 700, letterSpacing: -2 }}>
-            {PERSON.name}
-          </div>
+          <div style={{ display: 'flex', fontSize: 84, fontWeight: 700, letterSpacing: -2 }}>{PERSON.name}</div>
           <div style={{ display: 'flex', fontSize: 40, color: '#a64c31' }}>
             {PERSON.jobTitle} at {PERSON.employer}
           </div>
@@ -69,6 +64,6 @@ export default function OpengraphImage() {
         </div>
       </div>
     ),
-    size
+    size,
   )
 }

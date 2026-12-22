@@ -34,7 +34,7 @@ export const sendContactMessage = async (formData: {
         site_url: 'https://tuhinc.netlify.app',
         to_email: CONTACT_TO_EMAIL,
       },
-      EMAILJS_CONFIG.PUBLIC_KEY
+      EMAILJS_CONFIG.PUBLIC_KEY,
     )
     return { success: true }
   } catch (error) {

@@ -4,7 +4,17 @@ const groups = [
   { area: 'Infrastructure', list: ['Kafka', 'RabbitMQ', 'Redis', 'Docker', 'AWS', 'Kubernetes', 'Terraform'] },
   { area: 'Data', list: ['PostgreSQL', 'MySQL', 'DynamoDB', 'Oracle'] },
   { area: 'Frontend', list: ['React', 'Vite', 'Tailwind CSS'] },
-  { area: 'Interests', list: ['Distributed systems', 'Search engines', 'Payment infrastructure', 'API design', 'Observability', 'Data pipelines'] },
+  {
+    area: 'Interests',
+    list: [
+      'Distributed systems',
+      'Search engines',
+      'Payment infrastructure',
+      'API design',
+      'Observability',
+      'Data pipelines',
+    ],
+  },
 ]
 
 export function SkillsSection() {
@@ -21,7 +31,10 @@ export function SkillsSection() {
           </div>
           <dl className="border-t-[3px] border-foreground">
             {groups.map((group) => (
-              <div key={group.area} className="grid gap-3 border-b-[3px] border-foreground py-5 sm:grid-cols-[8.5rem_1fr] sm:gap-6">
+              <div
+                key={group.area}
+                className="grid gap-3 border-b-[3px] border-foreground py-5 sm:grid-cols-[8.5rem_1fr] sm:gap-6"
+              >
                 <dt className="label pt-1.5 text-accent">{group.area}</dt>
                 <dd className="flex flex-wrap gap-2">
                   {group.list.map((item) => (
