@@ -2,8 +2,9 @@ import { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { ArrowLeft, ArrowUpRight, ExternalLink, Github } from 'lucide-react'
+import { ArrowLeft, ArrowUpRight, ExternalLink } from 'lucide-react'
 import { BreadcrumbJsonLd } from '@/components/structured-data'
+import { GithubIcon } from '@/components/icons'
 import { Mechanism } from '@/components/mechanism'
 import { CASE_STUDIES, getCaseStudy } from '@/data/work'
 import { SITE_URL } from '@/lib/site'
@@ -95,7 +96,7 @@ export default function CaseStudyPage({ params }: Params) {
               rel="noopener noreferrer"
               className="push brut inline-flex min-h-12 items-center gap-2 bg-card px-5 label text-foreground transition-colors hover:bg-accent hover:text-background"
             >
-              <Github className="h-4 w-4" /> View the source
+              <GithubIcon className="h-4 w-4" /> View the source
             </a>
           </div>
 
