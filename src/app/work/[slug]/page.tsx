@@ -55,7 +55,10 @@ export default function CaseStudyPage({ params }: Params) {
         ]}
       />
       <div className="section-shell">
-        <Link href="/work" className="label inline-flex min-h-11 items-center gap-2 text-muted-foreground transition-colors hover:text-accent">
+        <Link
+          href="/work"
+          className="label inline-flex min-h-11 items-center gap-2 text-muted-foreground transition-colors hover:text-accent"
+        >
           <ArrowLeft className="h-4 w-4" /> All case studies
         </Link>
 
@@ -117,11 +120,29 @@ export default function CaseStudyPage({ params }: Params) {
             <figure className="brut mt-8 bg-card p-2.5 shadow-hard">
               {study.imageMobile ? (
                 <div className="relative aspect-[3/4] overflow-hidden bg-secondary sm:hidden">
-                  <Image src={study.imageMobile.src} alt={study.imageMobile.alt} fill sizes="92vw" className="object-cover object-top" />
+                  <Image
+                    src={study.imageMobile.src}
+                    alt={study.imageMobile.alt}
+                    fill
+                    sizes="92vw"
+                    className="object-cover object-top"
+                  />
                 </div>
               ) : null}
-              <div className={study.imageMobile ? 'relative hidden aspect-[16/10] overflow-hidden bg-secondary sm:block' : 'relative aspect-[16/10] overflow-hidden bg-secondary'}>
-                <Image src={study.image.src} alt={study.image.alt} fill sizes="(max-width: 1024px) 92vw, 1100px" className="object-cover object-top" />
+              <div
+                className={
+                  study.imageMobile
+                    ? 'relative hidden aspect-[16/10] overflow-hidden bg-secondary sm:block'
+                    : 'relative aspect-[16/10] overflow-hidden bg-secondary'
+                }
+              >
+                <Image
+                  src={study.image.src}
+                  alt={study.image.alt}
+                  fill
+                  sizes="(max-width: 1024px) 92vw, 1100px"
+                  className="object-cover object-top"
+                />
               </div>
               <figcaption className="mt-2.5 flex items-center justify-between gap-3 border-t-[3px] border-foreground pt-2.5 font-mono text-[0.68rem] leading-5 tracking-[0.06em] text-muted-foreground">
                 <span className="uppercase tracking-[0.16em] text-foreground">{study.name}, running</span>
@@ -137,7 +158,10 @@ export default function CaseStudyPage({ params }: Params) {
               { term: 'Repository', value: study.repo.replace('https://github.com/', '') },
               { term: 'Hosted app', value: study.demo ? 'Yes, see above' : 'None yet' },
             ].map((row) => (
-              <div key={row.term} className="border-b-2 border-foreground/30 py-3 sm:border-b-0 sm:border-r-2 sm:px-4 sm:first:pl-0 sm:last:border-r-0">
+              <div
+                key={row.term}
+                className="border-b-2 border-foreground/30 py-3 sm:border-b-0 sm:border-r-2 sm:px-4 sm:first:pl-0 sm:last:border-r-0"
+              >
                 <dt className="label text-muted-foreground">{row.term}</dt>
                 <dd className="mt-1 font-mono text-[0.78rem] leading-5">{row.value}</dd>
               </div>
@@ -173,7 +197,9 @@ export default function CaseStudyPage({ params }: Params) {
             <div className="mt-8 flex flex-col gap-6">
               {study.how.map((item) => (
                 <div key={item.title} className="border-l-[3px] border-foreground pl-4">
-                  <h3 className="font-display text-[1.05rem] font-extrabold uppercase tracking-[-0.01em]">{item.title}</h3>
+                  <h3 className="font-display text-[1.05rem] font-extrabold uppercase tracking-[-0.01em]">
+                    {item.title}
+                  </h3>
                   <p className="mt-1.5 text-[0.97rem] leading-7 text-muted-foreground">{item.body}</p>
                 </div>
               ))}
@@ -190,7 +216,10 @@ export default function CaseStudyPage({ params }: Params) {
           </div>
           <dl className="border-t-[3px] border-foreground">
             {study.stack.map((group) => (
-              <div key={group.area} className="grid gap-2 border-b-2 border-foreground/30 py-4 sm:grid-cols-[9rem_1fr] sm:gap-5">
+              <div
+                key={group.area}
+                className="grid gap-2 border-b-2 border-foreground/30 py-4 sm:grid-cols-[9rem_1fr] sm:gap-5"
+              >
                 <dt className="label pt-1 text-accent">{group.area}</dt>
                 <dd className="flex flex-wrap gap-2">
                   {group.items.map((item) => (
@@ -237,7 +266,10 @@ export default function CaseStudyPage({ params }: Params) {
         </section>
 
         <nav className="mt-16 flex flex-col gap-3 border-t-[3px] border-foreground pt-8 sm:flex-row sm:items-center sm:justify-between">
-          <Link href="/work" className="label inline-flex min-h-11 items-center gap-2 text-muted-foreground transition-colors hover:text-accent">
+          <Link
+            href="/work"
+            className="label inline-flex min-h-11 items-center gap-2 text-muted-foreground transition-colors hover:text-accent"
+          >
             <ArrowLeft className="h-4 w-4" /> All case studies
           </Link>
           <Link

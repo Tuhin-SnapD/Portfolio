@@ -12,8 +12,18 @@ import { sendContactMessage, CONTACT_TO_EMAIL } from '@/lib/contact'
 const channels = [
   { label: 'tuhinchakrabarty14@gmail.com', href: 'mailto:tuhinchakrabarty14@gmail.com', icon: Mail, note: 'fastest' },
   { label: 'GitHub', href: 'https://github.com/Tuhin-SnapD', icon: GithubIcon, note: 'code' },
-  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/tuhin-chakrabarty-1074aa19b/', icon: LinkedinIcon, note: 'profile' },
-  { label: 'HackerRank', href: 'https://www.hackerrank.com/profile/tuhinchakrabart1', icon: HackerRankIcon, note: 'practice' },
+  {
+    label: 'LinkedIn',
+    href: 'https://www.linkedin.com/in/tuhin-chakrabarty-1074aa19b/',
+    icon: LinkedinIcon,
+    note: 'profile',
+  },
+  {
+    label: 'HackerRank',
+    href: 'https://www.hackerrank.com/profile/tuhinchakrabart1',
+    icon: HackerRankIcon,
+    note: 'practice',
+  },
   { label: 'Resume', href: '/Tuhin_Chakrabarty_Resume.pdf', icon: Download, note: 'pdf', download: true },
 ]
 
@@ -68,7 +78,11 @@ export function ContactSection() {
                 <li key={label} className="border-b-[3px] border-foreground">
                   <a
                     href={href}
-                    {...(download ? { download: true } : href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                    {...(download
+                      ? { download: true }
+                      : href.startsWith('http')
+                        ? { target: '_blank', rel: 'noopener noreferrer' }
+                        : {})}
                     className="group flex min-h-14 items-center justify-between gap-4 py-3 transition-colors hover:text-accent"
                   >
                     <span className="flex min-w-0 items-center gap-3">
@@ -90,24 +104,44 @@ export function ContactSection() {
             <form onSubmit={handleSubmit(onSubmit)} className="mt-5 space-y-5">
               <div className="grid gap-5 sm:grid-cols-2">
                 <div>
-                  <label htmlFor="name" className="label mb-2 block">Name</label>
+                  <label htmlFor="name" className="label mb-2 block">
+                    Name
+                  </label>
                   <input id="name" {...register('name')} placeholder="Your name" className="field" />
                   {errors.name && <p className="label mt-1.5 text-accent">{errors.name.message}</p>}
                 </div>
                 <div>
-                  <label htmlFor="email" className="label mb-2 block">Email</label>
-                  <input id="email" type="email" {...register('email')} placeholder="you@example.com" className="field" />
+                  <label htmlFor="email" className="label mb-2 block">
+                    Email
+                  </label>
+                  <input
+                    id="email"
+                    type="email"
+                    {...register('email')}
+                    placeholder="you@example.com"
+                    className="field"
+                  />
                   {errors.email && <p className="label mt-1.5 text-accent">{errors.email.message}</p>}
                 </div>
               </div>
               <div>
-                <label htmlFor="subject" className="label mb-2 block">Subject</label>
+                <label htmlFor="subject" className="label mb-2 block">
+                  Subject
+                </label>
                 <input id="subject" {...register('subject')} placeholder="What's this about?" className="field" />
                 {errors.subject && <p className="label mt-1.5 text-accent">{errors.subject.message}</p>}
               </div>
               <div>
-                <label htmlFor="message" className="label mb-2 block">Message</label>
-                <textarea id="message" rows={5} {...register('message')} placeholder="Tell me about it..." className="field resize-y" />
+                <label htmlFor="message" className="label mb-2 block">
+                  Message
+                </label>
+                <textarea
+                  id="message"
+                  rows={5}
+                  {...register('message')}
+                  placeholder="Tell me about it..."
+                  className="field resize-y"
+                />
                 {errors.message && <p className="label mt-1.5 text-accent">{errors.message.message}</p>}
               </div>
               <button

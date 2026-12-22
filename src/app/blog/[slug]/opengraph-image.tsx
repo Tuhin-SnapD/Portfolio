@@ -75,6 +75,6 @@ export default function PostOpengraphImage({ params }: { params: { slug: string 
         </div>
       </div>
     ),
-    size
+    size,
   )
 }

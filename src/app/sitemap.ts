@@ -11,13 +11,10 @@ const toDate = (value: string, fallback: Date) => {
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date()
   const posts = getAllPosts()
-  const newestPost = posts.reduce(
-    (latest, post) => {
-      const date = toDate(post.date, now)
-      return date > latest ? date : latest
-    },
-    new Date(0)
-  )
+  const newestPost = posts.reduce((latest, post) => {
+    const date = toDate(post.date, now)
+    return date > latest ? date : latest
+  }, new Date(0))
 
   return [
     {

@@ -3,27 +3,27 @@
 @tailwind utilities;
 
 @layer base {
-    :root {
+  :root {
     /* Palette shared with the GitHub profile README. Stored as the exact HSL
        triples of his hex values, so hsl(var(--x)) renders the real colour. */
-    --background: 220.0 48.8% 8.4%;
+    --background: 220 48.8% 8.4%;
     --foreground: 215.3 51.5% 93.5%;
-    --card: 220.0 48.4% 12.2%;
+    --card: 220 48.4% 12.2%;
     --card-foreground: 215.3 51.5% 93.5%;
-    --popover: 220.0 48.4% 12.2%;
+    --popover: 220 48.4% 12.2%;
     --popover-foreground: 215.3 51.5% 93.5%;
     --primary: 217.2 91.2% 59.8%;
-    --primary-foreground: 220.0 48.8% 8.4%;
+    --primary-foreground: 220 48.8% 8.4%;
     --secondary: 219.2 30.2% 16.9%;
     --secondary-foreground: 215.3 51.5% 93.5%;
     --muted: 219.2 30.2% 16.9%;
     --muted-foreground: 216.8 25.6% 66.3%;
     --accent: 38.3 89.8% 61.4%;
-    --accent-foreground: 220.0 48.8% 8.4%;
+    --accent-foreground: 220 48.8% 8.4%;
     --destructive: 38.3 89.8% 61.4%;
-    --destructive-foreground: 220.0 48.8% 8.4%;
-    --border: 220.9 19.6% 22.0%;
-    --input: 220.9 19.6% 22.0%;
+    --destructive-foreground: 220 48.8% 8.4%;
+    --border: 220.9 19.6% 22%;
+    --input: 220.9 19.6% 22%;
     --ring: 217.2 91.2% 59.8%;
     --radius: 0;
   }
@@ -285,23 +285,49 @@
     margin-bottom: 0.6em;
     text-transform: none;
   }
-  .prose h1 { font-size: 2rem; }
-  .prose h2 { font-size: 1.5rem; }
-  .prose h3 { font-size: 1.2rem; }
-  .prose h4 { font-size: 1.02rem; }
-  .prose strong { color: hsl(var(--foreground)); font-weight: 700; }
+  .prose h1 {
+    font-size: 2rem;
+  }
+  .prose h2 {
+    font-size: 1.5rem;
+  }
+  .prose h3 {
+    font-size: 1.2rem;
+  }
+  .prose h4 {
+    font-size: 1.02rem;
+  }
+  .prose strong {
+    color: hsl(var(--foreground));
+    font-weight: 700;
+  }
   .prose a {
     color: hsl(var(--accent));
     text-decoration: underline;
     text-decoration-thickness: 2px;
     text-underline-offset: 3px;
   }
-  .prose a:hover { color: hsl(var(--foreground)); }
-  .prose ul, .prose ol { margin-block: 1.15em; padding-left: 1.35em; }
-  .prose ul { list-style: square; }
-  .prose ol { list-style: decimal; }
-  .prose li { margin-block: 0.45em; padding-left: 0.25em; }
-  .prose li::marker { color: hsl(var(--primary)); }
+  .prose a:hover {
+    color: hsl(var(--foreground));
+  }
+  .prose ul,
+  .prose ol {
+    margin-block: 1.15em;
+    padding-left: 1.35em;
+  }
+  .prose ul {
+    list-style: square;
+  }
+  .prose ol {
+    list-style: decimal;
+  }
+  .prose li {
+    margin-block: 0.45em;
+    padding-left: 0.25em;
+  }
+  .prose li::marker {
+    color: hsl(var(--primary));
+  }
   .prose blockquote {
     border-left: 3px solid hsl(var(--accent));
     background: hsl(var(--card));
@@ -310,7 +336,9 @@
     color: hsl(var(--muted-foreground));
     font-style: normal;
   }
-  .prose blockquote p { margin-block: 0.35em; }
+  .prose blockquote p {
+    margin-block: 0.35em;
+  }
   .prose code {
     font-family: var(--font-mono), ui-monospace, monospace;
     font-size: 0.86em;
@@ -326,12 +354,38 @@
     overflow-x: auto;
     margin-block: 1.6em;
   }
-  .prose pre code { background: none; border: 0; padding: 0; font-size: 0.82rem; line-height: 1.7; }
-  .prose img { border: 2px solid hsl(var(--border)); margin-block: 1.6em; }
-  .prose hr { border: 0; border-top: 2px solid hsl(var(--border)); margin-block: 2em; }
-  .prose table { width: 100%; border-collapse: collapse; margin-block: 1.6em; font-size: 0.92rem; }
-  .prose th, .prose td { border: 1px solid hsl(var(--border)); padding: 0.5rem 0.65rem; text-align: left; }
-  .prose th { background: hsl(var(--card)); color: hsl(var(--foreground)); }
+  .prose pre code {
+    background: none;
+    border: 0;
+    padding: 0;
+    font-size: 0.82rem;
+    line-height: 1.7;
+  }
+  .prose img {
+    border: 2px solid hsl(var(--border));
+    margin-block: 1.6em;
+  }
+  .prose hr {
+    border: 0;
+    border-top: 2px solid hsl(var(--border));
+    margin-block: 2em;
+  }
+  .prose table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-block: 1.6em;
+    font-size: 0.92rem;
+  }
+  .prose th,
+  .prose td {
+    border: 1px solid hsl(var(--border));
+    padding: 0.5rem 0.65rem;
+    text-align: left;
+  }
+  .prose th {
+    background: hsl(var(--card));
+    color: hsl(var(--foreground));
+  }
 }
 
 @layer utilities {

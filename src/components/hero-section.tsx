@@ -10,7 +10,15 @@ const nodes = [
   { id: 'recon', x: 268, y: 16 },
   { id: 'audit', x: 268, y: 68 },
 ]
-const edges: Array<[number, number]> = [[0, 1], [0, 2], [1, 3], [2, 3], [3, 4], [3, 5], [1, 2]]
+const edges: Array<[number, number]> = [
+  [0, 1],
+  [0, 2],
+  [1, 3],
+  [2, 3],
+  [3, 4],
+  [3, 5],
+  [1, 2],
+]
 
 function Topology() {
   return (
@@ -23,16 +31,44 @@ function Topology() {
       {edges.map(([a, b], i) => (
         <line
           key={i}
-          x1={nodes[a].x} y1={nodes[a].y} x2={nodes[b].x} y2={nodes[b].y}
-          stroke="currentColor" strokeOpacity="0.35" strokeWidth="1.5"
-          className="topology-edge" style={{ animationDelay: `${i * 0.9}s` }}
+          x1={nodes[a].x}
+          y1={nodes[a].y}
+          x2={nodes[b].x}
+          y2={nodes[b].y}
+          stroke="currentColor"
+          strokeOpacity="0.35"
+          strokeWidth="1.5"
+          className="topology-edge"
+          style={{ animationDelay: `${i * 0.9}s` }}
         />
       ))}
       {nodes.map((n, i) => (
         <g key={n.id}>
-          <rect x={n.x - 4} y={n.y - 4} width="8" height="8" className="fill-background" stroke="currentColor" strokeWidth="1.5" />
-          <rect x={n.x - 1.5} y={n.y - 1.5} width="3" height="3" className={i === 3 ? 'fill-accent' : 'fill-foreground'} />
-          <text x={n.x + 9} y={n.y + 3.5} className="fill-muted-foreground" fontSize="7" fontFamily="var(--font-mono), monospace">{n.id}</text>
+          <rect
+            x={n.x - 4}
+            y={n.y - 4}
+            width="8"
+            height="8"
+            className="fill-background"
+            stroke="currentColor"
+            strokeWidth="1.5"
+          />
+          <rect
+            x={n.x - 1.5}
+            y={n.y - 1.5}
+            width="3"
+            height="3"
+            className={i === 3 ? 'fill-accent' : 'fill-foreground'}
+          />
+          <text
+            x={n.x + 9}
+            y={n.y + 3.5}
+            className="fill-muted-foreground"
+            fontSize="7"
+            fontFamily="var(--font-mono), monospace"
+          >
+            {n.id}
+          </text>
         </g>
       ))}
     </svg>
@@ -51,7 +87,9 @@ export function HeroSection() {
             <h1 className="mt-7">
               <span className="block font-display text-[clamp(2.7rem,7vw,5.6rem)] font-extrabold uppercase leading-[0.84] tracking-[-0.045em]">
                 <span className="block">Tuhin</span>
-                <span className="block">Chakrabarty<span className="text-primary">.</span></span>
+                <span className="block">
+                  Chakrabarty<span className="text-primary">.</span>
+                </span>
               </span>
               <span className="mt-6 block max-w-2xl text-balance font-display text-[clamp(1.35rem,2.5vw,2.05rem)] font-bold leading-[1.12] tracking-[-0.02em]">
                 Engineering systems beyond the <mark>happy path</mark>.
