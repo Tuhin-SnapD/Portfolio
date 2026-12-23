@@ -114,9 +114,9 @@ export default function ResumePage() {
             >
               <Image
                 src="/images/resume/page-1.png"
-                alt="Page one of Tuhin Chakrabarty's resume: summary, experience at PayU and Bank of America, education, projects and open-source pull requests."
+                alt="Page one of Tuhin Chakrabarty's resume: summary, experience at PayU and Bank of America, education, the CodeMind and Traceveil projects, and technical skills."
                 width={909}
-                height={1286}
+                height={1287}
                 className="h-auto w-full border border-border"
                 priority
               />

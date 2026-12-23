@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Tuhin Chakrabarty - Software Engineer</title>
+    <style>
+      @page {
+        size: A4;
+        margin: 9mm 10mm;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font-family: 'Helvetica Neue', Arial, Helvetica, sans-serif;
+        font-size: 8.6pt;
+        line-height: 1.28;
+        color: #111;
+      }
+      a {
+        color: #111;
+        text-decoration: none;
+        border-bottom: 0.4pt solid #999;
+      }
+      h1 {
+        margin: 0;
+        font-size: 17pt;
+        letter-spacing: -0.01em;
+      }
+      .contact {
+        margin: 1.5mm 0 0;
+        font-size: 8.4pt;
+      }
+      .contact span {
+        white-space: nowrap;
+      }
+      .sep {
+        color: #666;
+        padding: 0 1.2mm;
+      }
+      h2 {
+        margin: 3.4mm 0 1.4mm;
+        padding-bottom: 0.8mm;
+        border-bottom: 0.7pt solid #111;
+        font-size: 8.6pt;
+        letter-spacing: 0.09em;
+        text-transform: uppercase;
+      }
+      .role {
+        display: flex;
+        justify-content: space-between;
+        gap: 6mm;
+        margin-top: 1.8mm;
+      }
+      .role strong {
+        font-size: 9.2pt;
+      }
+      .role .when {
+        white-space: nowrap;
+        color: #333;
+      }
+      p {
+        margin: 1mm 0 0;
+      }
+      ul {
+        margin: 1mm 0 0;
+        padding-left: 4.2mm;
+      }
+      li {
+        margin: 0 0 0.7mm;
+      }
+      .proj {
+        margin-top: 1.6mm;
+      }
+      .proj .links {
+        font-size: 8.2pt;
+        color: #333;
+      }
+      .skills p {
+        margin: 0.8mm 0 0;
+      }
+      .skills b {
+        font-weight: 700;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Tuhin Chakrabarty</h1>
+    <p class="contact">
+      <span><a href="mailto:tuhinchakrabarty14@gmail.com">tuhinchakrabarty14@gmail.com</a></span>
+      <span class="sep">|</span>
+      <span>(+91) 8141697841</span>
+      <span class="sep">|</span>
+      <span><a href="https://www.linkedin.com/in/tuhin-chakrabarty-1074aa19b/">LinkedIn</a></span>
+      <span class="sep">|</span>
+      <span><a href="https://github.com/Tuhin-SnapD">GitHub</a></span>
+      <span class="sep">|</span>
+      <span><a href="https://tuhinc.netlify.app">Portfolio</a></span>
+      <span class="sep">|</span>
+      <span>Bengaluru, India</span>
+    </p>
+
+    <h2>Professional summary</h2>
+    <p>
+      Software engineer (~4 years) building and running production systems end to end: Python and Java services with
+      REST APIs, React and TypeScript front ends, SQL and NoSQL data stores, and the AWS platform underneath -
+      Kubernetes, Docker, Terraform, Jenkins CI/CD and Prometheus/Grafana.
+    </p>
+    <p>
+      Took a multi-tenant financial platform from breaking at 25-30 TPS to 180-200 TPS, built the consent and
+      data-access layer behind automated credit and risk decisions, and owns its migration into a separate entity.
+    </p>
+
+    <h2>Experience</h2>
+    <div class="role">
+      <span><strong>Software Engineer 2, PayU</strong></span>
+      <span class="when">Bengaluru, India &nbsp;|&nbsp; Dec 2025 - Present</span>
+    </div>
+    <ul>
+      <li>
+        Sole owner of migrating PayU's Account Aggregator (AA TSP) financial-data platform into its own entity,
+        without disrupting the live consent platform.
+      </li>
+      <li>
+        Led PRISM 2.0, a secure multi-tenant financial intelligence platform for large-scale SMS ingestion: a user's
+        analysis returns in under 5 seconds with up to 7 users in parallel, down from about 30 seconds serially.
+      </li>
+      <li>
+        Took PRISM throughput from breaking at 25-30 TPS to 180-200 TPS with no additional resource, and 280-300 TPS
+        with added resource, by moving from a sprawl of microservices to a single service.
+      </li>
+      <li>
+        Led the regulatory-compliant AA consent platform: secure REST data-access workflows, consent lifecycle
+        management and audit trails behind automated credit and risk decisions, and sole owner of its live-traffic
+        migration with parallel runs and a tested rollback.
+      </li>
+      <li>
+        Built per-tenant encryption with AWS Nitro Enclaves and KMS plus isolated per-tenant processing, so tenants
+        share the platform without sharing data.
+      </li>
+      <li>
+        Run the platform on Kubernetes and Docker with Terraform-managed environments, Jenkins pipelines and
+        OpenTelemetry, Prometheus and Grafana alerting on AWS; own the Python services end to end.
+      </li>
+    </ul>
+
+    <div class="role">
+      <span><strong>Software Engineer 1, Bank of America</strong></span>
+      <span class="when">GIFT City, India &nbsp;|&nbsp; Jul 2023 - Nov 2025</span>
+    </div>
+    <ul>
+      <li>
+        Designed Optimus, a Python/Tornado support-automation platform with a RASA NLU interface, and a React +
+        Flask regression framework that cut manual QA effort by about 90% and accelerated release validation.
+      </li>
+      <li>
+        Developed and supported low-latency C++ and Python services for the Global Repo Trading Platform
+        (Apex/Martini), keeping trading workflows highly available.
+      </li>
+      <li>
+        Ran release management with Ansible across environments, led SSH/SFTP remediation on 40+ servers and
+        decommissioned 50+ legacy applications.
+      </li>
+      <li>
+        Strengthened production reliability with C++/SQL monitoring, diagnostics and alerting, catching
+        sequence-management and data-consistency issues before they hit trading.
+      </li>
+      <li>
+        Served as SME for Quartz and Optimus, providing L3/L4 production support, code reviews and mentoring; awarded
+        2x Global Gold Recognition.
+      </li>
+    </ul>
+
+    <h2>Education</h2>
+    <div class="role">
+      <span><strong>Vellore Institute of Technology</strong> - BTech Computer Science Engineering</span>
+      <span class="when">2019 - 2023 &nbsp;|&nbsp; GPA 8.6/10.0, Merit Holder</span>
+    </div>
+
+    <h2>Projects</h2>
+    <div class="proj">
+      <p>
+        <strong>CodeMind</strong> - Commit-pinned codebase intelligence in Python and FastAPI with a durable
+        PostgreSQL worker: ingests Git and GitHub repositories through a GitHub App with signed webhooks, parses
+        Python, JavaScript, TypeScript, Go and Java with Tree-sitter, and resolves imports and calls across files so
+        routes trace into downstream code and tests. Retrieval fuses lexical and symbol lookup, BM25 and Qdrant
+        vectors with Reciprocal Rank Fusion and bounded graph traversal; organization and repository RBAC with
+        immutable audit events.
+      </p>
+      <p class="links">
+        <a href="https://tuhin-snapd-codemind.hf.space/">Live demo</a>
+        <span class="sep">|</span>
+        <a href="https://github.com/Tuhin-SnapD/codemind">github.com/Tuhin-SnapD/codemind</a>
+      </p>
+    </div>
+    <div class="proj">
+      <p>
+        <strong>Traceveil</strong> - Evidence-first Python audit tool for personal-data deletion. Links a deletion
+        request to current and historical identifiers, ingests CSV, JSON, SQL, SQLite and log evidence with optional
+        PDF and OCR extraction, drops anything captured after the audit timestamp, applies DELETE, REDACT, ANONYMIZE
+        and RETAIN rules, and emits a deterministic JSON report with findings and uncertainty notes.
+      </p>
+      <p class="links">
+        <a href="https://tuhin-snapd-traceveil.hf.space">Live demo</a>
+        <span class="sep">|</span>
+        <a href="https://github.com/Tuhin-SnapD/Traceveil">github.com/Tuhin-SnapD/Traceveil</a>
+      </p>
+    </div>
+
+    <h2>Technical skills</h2>
+    <div class="skills">
+      <p><b>Languages:</b> Java, Python, C++, JavaScript, TypeScript, SQL</p>
+      <p>
+        <b>Backend &amp; Data:</b> FastAPI, Django, Flask, Tornado, Node.js, React, Next.js, REST APIs,
+        microservices, Kafka, RabbitMQ, SQS, PostgreSQL, MySQL, Redis, MongoDB
+      </p>
+      <p>
+        <b>Platform, Cloud &amp; Observability:</b> Kubernetes (EKS), Docker, Terraform, Ansible, Jenkins, Linux, AWS
+        (EKS, RDS, Lambda, S3, KMS), GCP, OpenTelemetry, Prometheus, Grafana, incident response, RCA
+      </p>
+      <p><b>Practices:</b> System design (HLD/LLD), distributed systems, code review, mentoring</p>
+    </div>
+  </body>
+</html>
