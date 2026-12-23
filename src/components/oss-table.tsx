@@ -45,9 +45,7 @@ export function OssTable({ contributions }: { contributions: Contribution[] }) {
     <>
       <div className="hidden sm:block">
         <table className="w-full border-collapse border-[3px] border-foreground bg-card text-left">
-          <caption className="sr-only">
-            Twelve merged open-source pull requests, with what each one fixed.
-          </caption>
+          <caption className="sr-only">Twelve merged open-source pull requests, with what each one fixed.</caption>
           <thead>
             <tr className="bg-foreground text-background">
               <th scope="col" className="label px-4 py-3 align-bottom">
