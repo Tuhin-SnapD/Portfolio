@@ -52,7 +52,7 @@ export default function WorkIndexPage() {
           </div>
         </section>
 
-        <section className="mt-16">
+        <section id="open-source" className="mt-16 scroll-mt-[7.5rem]">
           <div className="flex flex-wrap items-baseline justify-between gap-3 border-b-2 border-foreground/30 pb-3">
             <h2 className="section-heading">Open source</h2>
             <p className="label text-muted-foreground">Twelve merged pull requests</p>
