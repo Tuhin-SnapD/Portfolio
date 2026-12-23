@@ -3,7 +3,9 @@ import Link from 'next/link'
 import { ArrowUpRight } from 'lucide-react'
 import { BreadcrumbJsonLd } from '@/components/structured-data'
 import { WorkList } from '@/components/work-list'
+import { OssTable } from '@/components/oss-table'
 import { CASE_STUDIES, PROJECTS } from '@/data/work'
+import { CONTRIBUTIONS } from '@/data/oss'
 import { SITE_URL } from '@/lib/site'
 
 export const metadata: Metadata = {
@@ -47,6 +49,20 @@ export default function WorkIndexPage() {
           </div>
           <div className="mt-8">
             <WorkList projects={PROJECTS} />
+          </div>
+        </section>
+
+        <section className="mt-16">
+          <div className="flex flex-wrap items-baseline justify-between gap-3 border-b-2 border-foreground/30 pb-3">
+            <h2 className="section-heading">Open source</h2>
+            <p className="label text-muted-foreground">Twelve merged pull requests</p>
+          </div>
+          <p className="mt-5 max-w-2xl text-[1.02rem] leading-8 text-muted-foreground">
+            Fixes that landed in other people&rsquo;s projects, in plain words: what was broken, what the change does,
+            and why anyone outside the codebase would care.
+          </p>
+          <div className="mt-8">
+            <OssTable contributions={CONTRIBUTIONS} />
           </div>
         </section>
 
