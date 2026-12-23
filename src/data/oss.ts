@@ -27,6 +27,7 @@ export const CONTRIBUTIONS: Contribution[] = [
     prNumber: 741,
     issue: 'https://github.com/posit-dev/pointblank/issues/740',
     issueNumber: 740,
+    resources: [{ label: 'Swift IBAN registry', href: 'https://www.swift.com/standards/data-standards/iban' }],
     merged: '23 Dec 2026',
     broken: 'The example bank account numbers it generates for testing were invalid for 25 of the 100 countries it supports.',
     change:
@@ -41,6 +42,7 @@ export const CONTRIBUTIONS: Contribution[] = [
     prNumber: 732,
     issue: 'https://github.com/posit-dev/pointblank/issues/731',
     issueNumber: 731,
+    resources: [{ label: 'Swift IBAN registry', href: 'https://www.swift.com/standards/data-standards/iban' }],
     merged: '23 Dec 2026',
     broken:
       'The bank account number check only knew the layout for some countries; for 38 others, any number of the right general shape passed.',
@@ -55,6 +57,7 @@ export const CONTRIBUTIONS: Contribution[] = [
     prNumber: 2859,
     issue: 'https://github.com/kubernetes-client/python/issues/2858',
     issueNumber: 2858,
+    resources: [{ label: 'Go time.ParseDuration', href: 'https://pkg.go.dev/time#ParseDuration' }],
     merged: '23 Dec 2026',
     broken: 'A timeout shorter than a millionth of a second was rounded down to zero.',
     change:
