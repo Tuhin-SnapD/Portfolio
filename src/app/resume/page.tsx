@@ -1,4 +1,5 @@
 import { Metadata } from 'next'
+import Image from 'next/image'
 import { Download, ArrowUpRight } from 'lucide-react'
 import { BreadcrumbJsonLd } from '@/components/structured-data'
 
@@ -103,23 +104,26 @@ export default function ResumePage() {
             </h2>
             <p className="text-sm text-muted-foreground">Read it here, or download it above</p>
           </div>
-          <div className="mt-5 overflow-hidden border-[3px] border-foreground bg-card">
-            <object
-              data="/Tuhin_Chakrabarty_Resume.pdf#view=FitH"
-              type="application/pdf"
-              aria-label="Tuhin Chakrabarty resume as a PDF"
-              className="h-[70vh] max-h-[900px] min-h-[420px] w-full"
+          <div className="mt-5 border-[3px] border-foreground bg-card p-3 sm:p-5">
+            <a
+              href="/Tuhin_Chakrabarty_Resume.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mx-auto block max-w-[820px]"
+              aria-label="Open the resume PDF in a new tab"
             >
-              <div className="p-6">
-                <p className="text-base leading-7">
-                  This browser cannot show PDFs inline.{' '}
-                  <a href="/Tuhin_Chakrabarty_Resume.pdf" className="text-link">
-                    Open the resume PDF
-                  </a>{' '}
-                  instead.
-                </p>
-              </div>
-            </object>
+              <Image
+                src="/images/resume/page-1.png"
+                alt="Page one of Tuhin Chakrabarty's resume: summary, experience at PayU and Bank of America, education, projects and open-source pull requests."
+                width={909}
+                height={1286}
+                className="h-auto w-full border border-border"
+                priority
+              />
+            </a>
+            <p className="mt-3 text-center text-sm text-muted-foreground">
+              Page one of one. Click the page, or use Download PDF above, to get the file.
+            </p>
           </div>
         </section>
 
