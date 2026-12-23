@@ -14,7 +14,9 @@ export type Contribution = {
 }
 
 /**
- * Every merged pull request in someone else's project, newest first.
+ * Every merged pull request in someone else's project, best to worst by impact:
+ * reach first, then how bad the bug was, then how deep the change is, with the
+ * hardest to find winning ties.
  * Each entry says only what the pull request itself says; a resource is linked
  * only where the pull request's own change carries the link.
  */
@@ -183,7 +185,7 @@ export const CONTRIBUTIONS: Contribution[] = [
     resources: [{ label: 'OpenAI deprecations table', href: 'https://developers.openai.com/api/docs/deprecations' }],
     merged: '22 Dec 2026',
     broken:
-      'The catalogue of speech models showed no shutdown date for a text-to-speech model that OpenAI stops accepting requests for in three weeks.',
+      'The catalogue of speech models showed no shutdown date for a text-to-speech model that OpenAI stops accepting requests for on 6 January 2027.',
     change:
       'That model name now carries the same 6 January 2027 shutdown date as the two dated versions it shares a row with, and a test pins the whole row so one entry cannot drift from the rest.',
     why: 'Anyone choosing that model would have had no warning that it stops working on 6 January 2027.',
