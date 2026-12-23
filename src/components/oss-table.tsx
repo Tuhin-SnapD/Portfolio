@@ -43,7 +43,7 @@ function Links({ row }: { row: Contribution }) {
 export function OssTable({ contributions }: { contributions: Contribution[] }) {
   return (
     <>
-      <div className="hidden sm:block">
+      <div className="hidden overflow-x-auto lg:block">
         <table className="w-full border-collapse border-[3px] border-foreground bg-card text-left">
           <caption className="sr-only">Twelve merged open-source pull requests, with what each one fixed.</caption>
           <thead>
@@ -93,7 +93,7 @@ export function OssTable({ contributions }: { contributions: Contribution[] }) {
         </table>
       </div>
 
-      <div className="flex flex-col gap-4 sm:hidden">
+      <div className="flex flex-col gap-4 lg:hidden">
         {contributions.map((row) => (
           <article key={row.index} className="brut bg-card p-5">
             <div className="flex items-baseline justify-between gap-3">
