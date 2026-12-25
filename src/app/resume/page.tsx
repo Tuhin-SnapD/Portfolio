@@ -114,7 +114,7 @@ export default function ResumePage() {
             >
               <Image
                 src="/images/resume/page-1.png"
-                alt="Page one of Tuhin Chakrabarty's resume: summary, experience at PayU and Bank of America, education, the CodeMind and Traceveil projects, and technical skills."
+                alt="Page one of Tuhin Chakrabarty's resume: summary, experience at PayU and Bank of America, education, the ReconAI, ShardX and CodeMind projects, merged open-source work, and technical skills."
                 width={909}
                 height={1287}
                 className="h-auto w-full border border-border"
@@ -162,6 +162,34 @@ export default function ResumePage() {
               <p className="eyebrow">Selected projects</p>
               <ul className="mt-4 flex flex-col items-start gap-4">
                 <li>
+                  <span className="font-semibold">ReconAI</span>
+                  <span className="text-muted-foreground"> · payments ledger in Python and FastAPI</span>
+                  <span className="mt-1 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
+                    <a
+                      href="https://github.com/Tuhin-SnapD/reconai"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-link"
+                    >
+                      Code <ArrowUpRight className="h-3.5 w-3.5" />
+                    </a>
+                  </span>
+                </li>
+                <li>
+                  <span className="font-semibold">ShardX</span>
+                  <span className="text-muted-foreground"> · distributed search engine in Go</span>
+                  <span className="mt-1 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
+                    <a
+                      href="https://github.com/Tuhin-SnapD/shardx"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-link"
+                    >
+                      Code <ArrowUpRight className="h-3.5 w-3.5" />
+                    </a>
+                  </span>
+                </li>
+                <li>
                   <span className="font-semibold">CodeMind</span>
                   <span className="text-muted-foreground"> · codebase intelligence with citations</span>
                   <span className="mt-1 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
@@ -175,28 +203,6 @@ export default function ResumePage() {
                     </a>
                     <a
                       href="https://github.com/Tuhin-SnapD/codemind"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-link"
-                    >
-                      Code <ArrowUpRight className="h-3.5 w-3.5" />
-                    </a>
-                  </span>
-                </li>
-                <li>
-                  <span className="font-semibold">Traceveil</span>
-                  <span className="text-muted-foreground"> · evidence-first deletion audits</span>
-                  <span className="mt-1 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
-                    <a
-                      href="https://tuhin-snapd-traceveil.hf.space"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-link"
-                    >
-                      Live demo <ArrowUpRight className="h-3.5 w-3.5" />
-                    </a>
-                    <a
-                      href="https://github.com/Tuhin-SnapD/Traceveil"
                       target="_blank"
                       rel="noopener noreferrer"
                       className="text-link"

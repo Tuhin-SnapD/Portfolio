@@ -1,193 +1,218 @@
-export type Contribution = {
+export type MergedPull = {
+  number: number
+  merged: string
+  href: string
+}
+
+export type UpstreamProject = {
   index: string
   project: string
   repo: string
-  pr: string
-  prNumber: number
-  issue?: string
-  issueNumber?: number
-  resources?: { label: string; href: string }[]
-  merged: string
-  broken: string
-  change: string
+  count: number
+  window: string
+  what: string
   why: string
+  pulls: MergedPull[]
+  issues?: { number: number; href: string }[]
+  resources?: { label: string; href: string }[]
 }
 
 /**
- * Every merged pull request in someone else's project, best to worst by impact:
- * reach first, then how bad the bug was, then how deep the change is, with the
- * hardest to find winning ties.
- * Each entry says only what the pull request itself says; a resource is linked
- * only where the pull request's own change carries the link.
+ * Every merged pull request in someone else's project, grouped by the repository
+ * it landed in: one entry per project, best to worst by impact — reach first,
+ * then how bad the defect was, then how deep the change is, with the hardest to
+ * find winning ties. Merged code only: documentation-only changes are not here.
+ * Each entry says only what the merged pull requests themselves say, and a
+ * resource is linked only where one of them carries the link.
  */
-export const CONTRIBUTIONS: Contribution[] = [
+export const UPSTREAM: UpstreamProject[] = [
   {
     index: 'OSS 01',
-    project: 'kubernetes-client/python',
+    project: 'Kubernetes Python client',
     repo: 'kubernetes-client/python',
-    pr: 'https://github.com/kubernetes-client/python/pull/2859',
-    prNumber: 2859,
-    issue: 'https://github.com/kubernetes-client/python/issues/2858',
-    issueNumber: 2858,
+    count: 6,
+    window: '22–24 Dec 2026',
+    what: 'Six fixes in the generated client, all in the paths that talk to the API server. format_quantity() now rejects NaN and Infinity instead of emitting NaNMi, a value the server refuses and parse_quantity() cannot read back; parse_quantity() refuses an uppercase K suffix and rounds finer than a nano unit the way resource.ParseQuantity does, so a value checked locally matches what the cluster stores; a kubeconfig tokenFile is stripped of its trailing newline, which used to make urllib3 reject every request; Watch.stream() reconnects when timeout_seconds=0 and the server closes the stream; and an explicitly passed empty yaml_objects list is treated as supplied rather than as missing.',
+    why: 'These are the quiet ones. A duration that rounds to zero means wait forever, a token file written with kubectl create token > token fails on every call, and a watch that stops after a control-plane upgrade looks like a cluster with no events.',
+    pulls: [
+      { number: 2859, merged: '23 Dec 2026', href: 'https://github.com/kubernetes-client/python/pull/2859' },
+      { number: 2862, merged: '22 Dec 2026', href: 'https://github.com/kubernetes-client/python/pull/2862' },
+      { number: 2868, merged: '23 Dec 2026', href: 'https://github.com/kubernetes-client/python/pull/2868' },
+      { number: 2869, merged: '23 Dec 2026', href: 'https://github.com/kubernetes-client/python/pull/2869' },
+      { number: 2871, merged: '23 Dec 2026', href: 'https://github.com/kubernetes-client/python/pull/2871' },
+      { number: 2876, merged: '24 Dec 2026', href: 'https://github.com/kubernetes-client/python/pull/2876' },
+    ],
+    issues: [
+      { number: 2858, href: 'https://github.com/kubernetes-client/python/issues/2858' },
+      { number: 2861, href: 'https://github.com/kubernetes-client/python/issues/2861' },
+      { number: 2872, href: 'https://github.com/kubernetes-client/python/issues/2872' },
+    ],
     resources: [{ label: 'Go time.ParseDuration', href: 'https://pkg.go.dev/time#ParseDuration' }],
-    merged: '23 Dec 2026',
-    broken: 'A timeout shorter than a millionth of a second was rounded down to zero.',
-    change:
-      'Durations are rounded to the nearest millionth of a second instead, with a warning when that loses precision, and a non-zero duration is never turned into zero.',
-    why: 'A timeout of zero means no timeout at all, so a call that was meant to give up quickly could end up waiting forever. The rounding follows the same nanosecond parser Go\u2019s own duration format uses.',
   },
   {
     index: 'OSS 02',
     project: 'APScheduler',
     repo: 'agronholm/apscheduler',
-    pr: 'https://github.com/agronholm/apscheduler/pull/1262',
-    prNumber: 1262,
-    issue: 'https://github.com/agronholm/apscheduler/issues/1260',
-    issueNumber: 1260,
-    merged: '21 Dec 2026',
-    broken: 'A schedule given a negative interval was accepted and stored as it was.',
-    change: 'A negative interval now raises an error the moment the schedule is created.',
-    why: 'Its next run time was always in the past, and the scheduler stopped running every job it held, not just the broken one, without logging anything that pointed at the number.',
+    count: 1,
+    window: '21 Dec 2026',
+    what: 'IntervalTrigger now validates its interval. A negative interval was accepted and stored as it was, and its next run time was always in the past.',
+    why: 'The scheduler stopped running every job it held, not only the broken one, and logged nothing that pointed at the number.',
+    pulls: [{ number: 1262, merged: '21 Dec 2026', href: 'https://github.com/agronholm/apscheduler/pull/1262' }],
+    issues: [{ number: 1260, href: 'https://github.com/agronholm/apscheduler/issues/1260' }],
   },
   {
     index: 'OSS 03',
-    project: 'kubernetes-client/python',
-    repo: 'kubernetes-client/python',
-    pr: 'https://github.com/kubernetes-client/python/pull/2862',
-    prNumber: 2862,
-    issue: 'https://github.com/kubernetes-client/python/issues/2861',
-    issueNumber: 2861,
-    merged: '22 Dec 2026',
-    broken: 'Handing it an empty list of things to create raised an error instead of simply doing nothing.',
-    change: 'An empty list is now treated as a list that was provided, and the call returns an empty result.',
-    why: 'Programs that build their list of files at run time failed on the days the list was empty, and the error blamed the arguments rather than the emptiness.',
+    project: 'pointblank',
+    repo: 'posit-dev/pointblank',
+    count: 5,
+    window: '23–25 Dec 2026',
+    what: 'Five fixes in the validation engine. col_vals_within_spec() now fails trailing-newline values on every backend, because Python’s $ matched before a final newline while the Rust engine Polars uses did not, so one plan over one table reported different numbers per backend; an all-null object column is counted as nulls instead of being skipped as a string; an object date column with a missing value is recorded as an eval_error instead of killing the whole interrogation with a bare TypeError; iban() generates from each country’s SWIFT registry layout rather than a hand-maintained length table; and the IBAN spec checks the country for all 89 registry countries, not only the ones with a pattern.',
+    why: 'Every one of these is a case where the library said a table was fine when it was not, or refused to check it at all, which are the two failure modes a validation library exists to avoid.',
+    pulls: [
+      { number: 741, merged: '23 Dec 2026', href: 'https://github.com/posit-dev/pointblank/pull/741' },
+      { number: 732, merged: '23 Dec 2026', href: 'https://github.com/posit-dev/pointblank/pull/732' },
+      { number: 749, merged: '24 Dec 2026', href: 'https://github.com/posit-dev/pointblank/pull/749' },
+      { number: 746, merged: '24 Dec 2026', href: 'https://github.com/posit-dev/pointblank/pull/746' },
+      { number: 769, merged: '25 Dec 2026', href: 'https://github.com/posit-dev/pointblank/pull/769' },
+    ],
+    issues: [
+      { number: 740, href: 'https://github.com/posit-dev/pointblank/issues/740' },
+      { number: 731, href: 'https://github.com/posit-dev/pointblank/issues/731' },
+    ],
+    resources: [{ label: 'Swift IBAN registry', href: 'https://www.swift.com/standards/data-standards/iban' }],
   },
   {
     index: 'OSS 04',
-    project: 'pointblank',
-    repo: 'posit-dev/pointblank',
-    pr: 'https://github.com/posit-dev/pointblank/pull/741',
-    prNumber: 741,
-    issue: 'https://github.com/posit-dev/pointblank/issues/740',
-    issueNumber: 740,
-    resources: [{ label: 'Swift IBAN registry', href: 'https://www.swift.com/standards/data-standards/iban' }],
-    merged: '23 Dec 2026',
-    broken:
-      'The example bank account numbers it generates for testing were invalid for 25 of the 100 countries it supports.',
-    change:
-      'Each country\u2019s number is now built from the layout in the official SWIFT IBAN registry, so letters land where letters belong and the total length is right.',
-    why: 'A UK example came out as all digits, and the library\u2019s own checker rejected it, so anyone testing with generated data was testing numbers no bank would accept.',
+    project: 'miniflux',
+    repo: 'miniflux/v2',
+    count: 1,
+    window: '22 Dec 2026',
+    what: 'The OAuth2 login keeps the page the reader asked for. The redirect URL is stored in the web session next to the state and code verifier, read back before the flow is cleared, and checked with urllib.IsRelativePath at both ends, so a crafted value cannot turn the login into an open redirect.',
+    why: 'On a server that only allows OAuth2 sign-in, every expired link ended on the home page, so the reader had to find the way back by hand every time.',
+    pulls: [{ number: 4799, merged: '22 Dec 2026', href: 'https://github.com/miniflux/v2/pull/4799' }],
+    issues: [{ number: 4794, href: 'https://github.com/miniflux/v2/issues/4794' }],
   },
   {
     index: 'OSS 05',
-    project: 'pointblank',
-    repo: 'posit-dev/pointblank',
-    pr: 'https://github.com/posit-dev/pointblank/pull/732',
-    prNumber: 732,
-    issue: 'https://github.com/posit-dev/pointblank/issues/731',
-    issueNumber: 731,
-    resources: [{ label: 'Swift IBAN registry', href: 'https://www.swift.com/standards/data-standards/iban' }],
-    merged: '23 Dec 2026',
-    broken:
-      'The bank account number check only knew the layout for some countries; for 38 others, any number of the right general shape passed.',
-    change:
-      'All 89 countries in the SWIFT IBAN registry now have their real layout, taken from the same registry the generator uses.',
-    why: 'A German account number passed as a United Arab Emirates one, so the check said yes to exactly the data it exists to catch.',
+    project: 'GoReleaser',
+    repo: 'goreleaser/goreleaser',
+    count: 2,
+    window: '22–23 Dec 2026',
+    what: 'srpm now expands contents[].expand the way nfpm does, so a source or destination written with an environment variable works in both package formats instead of printing the raw variable name. With changelog.use: gitea, the author name and email now come from the commit rather than from the Gitea account, which has no display name by default and hides its email on request, so the entry no longer renders as * <sha>: fix: impl something ( <>).',
+    why: 'The same configuration worked for one package format and failed for the other, and a changelog that drops every author is the kind of thing nobody notices until a release is already out.',
+    pulls: [
+      { number: 7438, merged: '22 Dec 2026', href: 'https://github.com/goreleaser/goreleaser/pull/7438' },
+      { number: 7439, merged: '23 Dec 2026', href: 'https://github.com/goreleaser/goreleaser/pull/7439' },
+    ],
   },
   {
     index: 'OSS 06',
-    project: 'Django REST framework',
-    repo: 'encode/django-rest-framework',
-    pr: 'https://github.com/encode/django-rest-framework/pull/10168',
-    prNumber: 10168,
-    merged: '22 Dec 2026',
-    broken:
-      'The documentation said that setting the filter backends option to None turns generic filtering off. It does not: it makes every list view fail.',
-    change: 'The docs now give the real default and no longer suggest None.',
-    why: 'Following the documentation broke every list endpoint in the project it was followed in.',
+    project: 'pymodbus',
+    repo: 'pymodbus-dev/pymodbus',
+    count: 1,
+    window: '24 Dec 2026',
+    what: 'Implemented FC8/04 Force Listen Only Mode. ModbusServerContext.getMCB() returned a new control block on every call and ignored its device_id, so the listen-only flag, the diagnostic counters and the event log never survived the request that wrote them; it now returns the block the device already owns. The request handler consults that block before answering, so a device in listen-only mode sends nothing, FC8/04 itself is executed and not answered, and FC8/01 restart communications brings the port back.',
+    why: 'The server answered FC8/04 and kept serving every request after it, which the specification (6.8, sub-function 04) says it must not do.',
+    pulls: [{ number: 3204, merged: '24 Dec 2026', href: 'https://github.com/pymodbus-dev/pymodbus/pull/3204' }],
+    issues: [{ number: 3197, href: 'https://github.com/pymodbus-dev/pymodbus/issues/3197' }],
   },
   {
     index: 'OSS 07',
-    project: 'miniflux',
-    repo: 'miniflux/v2',
-    pr: 'https://github.com/miniflux/v2/pull/4799',
-    prNumber: 4799,
-    issue: 'https://github.com/miniflux/v2/issues/4794',
-    issueNumber: 4794,
-    merged: '22 Dec 2026',
-    broken:
-      'Signing in with Google always dropped you on the home page, even when you had clicked a link to one specific page.',
-    change: 'The sign-in now remembers which page you asked for and takes you there once you are signed in.',
-    why: 'On a server that only allows Google sign-in, every expired link ended at the home page, so you had to find your way back by hand every single time.',
+    project: 'bandersnatch',
+    repo: 'pypa/bandersnatch',
+    count: 2,
+    window: '23 Dec 2026',
+    what: 'A hash-pinned requirements file now works as the allowlist: --hash options and continuation lines are stripped before a line reaches Requirement, which used to raise InvalidRequirement and stop bandersnatch mirror before it synced anything. Retention also sorts the kept index pages by the timestamp in the name instead of the whole name, so index_10_… no longer sorts ahead of index_9_… .',
+    why: 'A mirror configured the way pip-compile --generate-hashes writes files could not start at all, and keep_index_versions deleted the newest page while keeping the older one.',
+    pulls: [
+      { number: 2460, merged: '23 Dec 2026', href: 'https://github.com/pypa/bandersnatch/pull/2460' },
+      { number: 2462, merged: '23 Dec 2026', href: 'https://github.com/pypa/bandersnatch/pull/2462' },
+    ],
   },
   {
     index: 'OSS 08',
-    project: 'goreleaser',
-    repo: 'goreleaser/goreleaser',
-    pr: 'https://github.com/goreleaser/goreleaser/pull/7438',
-    prNumber: 7438,
-    merged: '22 Dec 2026',
-    broken:
-      'When building a source RPM, a file path written with an environment variable in it was left as the raw variable name.',
-    change: 'It now fills the variable in, the same way the other package builder already did.',
-    why: 'The same settings worked for one package format and failed for the other, which is the sort of difference nobody thinks to check.',
+    project: 'cantools',
+    repo: 'cantools/cantools',
+    count: 1,
+    window: '23 Dec 2026',
+    what: 'generate_c_source gave two messages whose names differ only in case, such as MSG_CASE_TEST and msg_case_test, the same snake name, so it emitted the same struct and the same pack, unpack, init and print functions twice and the generated C did not compile. The first message keeps its name and later collisions take a numeric suffix, and the fuzzer source builds its names the same way.',
+    why: 'Six of the 258 generated sources compiled from the repository’s own DBC fixtures failed before the change, and none fail after it.',
+    pulls: [{ number: 947, merged: '23 Dec 2026', href: 'https://github.com/cantools/cantools/pull/947' }],
   },
   {
     index: 'OSS 09',
-    project: 'optiland',
-    repo: 'optiland/optiland',
-    pr: 'https://github.com/optiland/optiland/pull/1415',
-    prNumber: 1415,
-    issue: 'https://github.com/optiland/optiland/issues/1413',
-    issueNumber: 1413,
-    merged: '22 Dec 2026',
-    broken:
-      'After a lens was made larger, the check on how thin its edge could get kept measuring the old, smaller size.',
-    change:
-      'The check now knows which sizes it calculated itself and recalculates them when the lens changes, while leaving sizes a person set by hand alone.',
-    why: 'A lens could pass a minimum edge-thickness check that it no longer met, and the mistake only turned up later, in the finished design.',
+    project: 'django-constance',
+    repo: 'django-commons/django-constance',
+    count: 1,
+    window: '24 Dec 2026',
+    what: 'remove_stale_keys built the current key names with CONSTANCE_DATABASE_PREFIX but never scoped the delete with it, so with a non-empty prefix every row in the table that was not a current key was deleted. The queryset is scoped to the configured prefix now, with a test that puts a foreign-prefix key beside a stale one and asserts only the stale one goes.',
+    why: 'On a database shared with another application that is data loss, and the next read of those settings silently falls back to the defaults.',
+    pulls: [
+      {
+        number: 685,
+        merged: '24 Dec 2026',
+        href: 'https://github.com/django-commons/django-constance/pull/685',
+      },
+    ],
+    issues: [{ number: 633, href: 'https://github.com/django-commons/django-constance/issues/633' }],
   },
   {
     index: 'OSS 10',
-    project: 'Prefect',
-    repo: 'PrefectHQ/prefect',
-    pr: 'https://github.com/PrefectHQ/prefect/pull/24549',
-    prNumber: 24549,
-    merged: '22 Dec 2026',
-    broken:
-      'Eight links inside Prefect\u2019s v3 documentation pointed at headings that had been renamed or had never existed, so clicking one dropped you at the top of the page.',
-    change: 'Each link now points at the heading it means, or at the page itself where no matching section exists.',
-    why: 'A reader who follows the docs lands where the sentence promised, instead of hunting for the section by hand.',
+    project: 'rayforge',
+    repo: 'rayforge-org/rayforge',
+    count: 2,
+    window: '24 Dec 2026',
+    what: 'The shortcut table now lets one action carry more than one accelerator, so Remove is bound to Delete and BackSpace both: on a Mac keyboard the key labelled delete sends BackSpace and Delete only arrives with Fn. The tool-head selectors for laser, CNC and drag knife accept the stored UID as well as the display name, because a step stores its head by UID while ChoiceVar validated against names, so the MCP server’s set_step and apply_recipe rejected the head in either spelling.',
+    why: 'The standard Mac delete key did nothing in the document tree or on the canvas, and every recipe that named a tool head was refused before it could run.',
+    pulls: [
+      { number: 1013, merged: '24 Dec 2026', href: 'https://github.com/rayforge-org/rayforge/pull/1013' },
+      { number: 1015, merged: '24 Dec 2026', href: 'https://github.com/rayforge-org/rayforge/pull/1015' },
+    ],
+    issues: [
+      { number: 1000, href: 'https://github.com/rayforge-org/rayforge/issues/1000' },
+      { number: 1012, href: 'https://github.com/rayforge-org/rayforge/issues/1012' },
+    ],
   },
   {
     index: 'OSS 11',
-    project: 'Prefect',
-    repo: 'PrefectHQ/prefect',
-    pr: 'https://github.com/PrefectHQ/prefect/pull/24508',
-    prNumber: 24508,
-    issue: 'https://github.com/PrefectHQ/prefect/issues/24447',
-    issueNumber: 24447,
-    merged: '21 Dec 2026',
-    broken:
-      'Two in-page links in the v3 docs pointed at fragments their target page does not define, so both opened the page at the top.',
-    change:
-      'One now points at the real heading. The other points at Coiled\u2019s own guide, because the section it meant is documented there.',
-    why: 'The same as above, in two more places: the link takes you to the paragraph you clicked for.',
+    project: 'optiland',
+    repo: 'optiland/optiland',
+    count: 1,
+    window: '22 Dec 2026',
+    what: 'Derived semi-apertures are recalculated when an aperture changes, and one a person set by hand is left alone, so the edge-thickness limits measure the beam as it is now rather than the narrower one it used to be.',
+    why: 'A lens could pass a minimum edge thickness it no longer met, and the mistake only turned up later, in the finished design.',
+    pulls: [{ number: 1415, merged: '22 Dec 2026', href: 'https://github.com/optiland/optiland/pull/1415' }],
+    issues: [{ number: 1413, href: 'https://github.com/optiland/optiland/issues/1413' }],
   },
   {
     index: 'OSS 12',
+    project: 'sysidentpy',
+    repo: 'wilsonrljr/sysidentpy',
+    count: 1,
+    window: '23 Dec 2026',
+    what: 'Lags are validated in _normalize_lag_input, which every lagged matrix goes through: a repeated lag no longer puts the same column in the information matrix twice, and a negative or fractional lag raises the library’s own ValueError instead of an IndexError or a TypeError from the window index.',
+    why: 'ylag=[1, 1] could return two copies of one regressor, with a one-step error of 0.74 against 2.8e-08 for the same data and a single lag, and nothing warned about it.',
+    pulls: [{ number: 255, merged: '23 Dec 2026', href: 'https://github.com/wilsonrljr/sysidentpy/pull/255' }],
+  },
+  {
+    index: 'OSS 13',
     project: 'Pandrator',
     repo: 'lukaszliniewicz/Pandrator',
-    pr: 'https://github.com/lukaszliniewicz/Pandrator/pull/225',
-    prNumber: 225,
-    issue: 'https://github.com/lukaszliniewicz/Pandrator/issues/208',
-    issueNumber: 208,
+    count: 1,
+    window: '22 Dec 2026',
+    what: 'The speech-model catalogue records the shutdown date for the unversioned text-to-speech alias that OpenAI stops accepting requests for on 6 January 2027, and a test pins the whole row so one entry cannot drift from the ones it shares a row with.',
+    why: 'Anyone choosing that model had no warning that it stops working on 6 January 2027.',
+    pulls: [
+      {
+        number: 225,
+        merged: '22 Dec 2026',
+        href: 'https://github.com/lukaszliniewicz/Pandrator/pull/225',
+      },
+    ],
+    issues: [{ number: 208, href: 'https://github.com/lukaszliniewicz/Pandrator/issues/208' }],
     resources: [{ label: 'OpenAI deprecations table', href: 'https://developers.openai.com/api/docs/deprecations' }],
-    merged: '22 Dec 2026',
-    broken:
-      'The catalogue of speech models showed no shutdown date for a text-to-speech model that OpenAI stops accepting requests for on 6 January 2027.',
-    change:
-      'That model name now carries the same 6 January 2027 shutdown date as the two dated versions it shares a row with, and a test pins the whole row so one entry cannot drift from the rest.',
-    why: 'Anyone choosing that model would have had no warning that it stops working on 6 January 2027.',
   },
 ]
+
+export const UPSTREAM_REPOS = UPSTREAM.length
+export const UPSTREAM_MERGES = UPSTREAM.reduce((total, project) => total + project.count, 0)

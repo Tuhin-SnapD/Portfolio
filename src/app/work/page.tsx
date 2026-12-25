@@ -5,7 +5,7 @@ import { BreadcrumbJsonLd } from '@/components/structured-data'
 import { WorkList } from '@/components/work-list'
 import { OssTable } from '@/components/oss-table'
 import { CASE_STUDIES, PROJECTS } from '@/data/work'
-import { CONTRIBUTIONS } from '@/data/oss'
+import { UPSTREAM, UPSTREAM_MERGES, UPSTREAM_REPOS } from '@/data/oss'
 import { SITE_URL } from '@/lib/site'
 
 export const metadata: Metadata = {
@@ -55,14 +55,16 @@ export default function WorkIndexPage() {
         <section id="open-source" className="mt-16 scroll-mt-[7.5rem]">
           <div className="flex flex-wrap items-baseline justify-between gap-3 border-b-2 border-foreground/30 pb-3">
             <h2 className="section-heading">Open source</h2>
-            <p className="label text-muted-foreground">Twelve merged pull requests</p>
+            <p className="label text-muted-foreground">
+              {UPSTREAM_MERGES} merged pull requests in {UPSTREAM_REPOS} repositories
+            </p>
           </div>
           <p className="mt-5 max-w-2xl text-[1.02rem] leading-8 text-muted-foreground">
-            Fixes that landed in other people&rsquo;s projects, in plain words: what was broken, what the change does,
-            and why anyone outside the codebase would care.
+            One entry per repository, not one per pull request: what the merged work changes technically, and why anyone
+            outside that codebase would care. Merged code only.
           </p>
           <div className="mt-8">
-            <OssTable contributions={CONTRIBUTIONS} />
+            <OssTable contributions={UPSTREAM} />
           </div>
         </section>
 
