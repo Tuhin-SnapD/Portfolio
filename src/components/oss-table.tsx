@@ -1,29 +1,34 @@
 import { ArrowUpRight } from 'lucide-react'
-import type { Contribution } from '@/data/oss'
+import type { UpstreamProject } from '@/data/oss'
 
-function Links({ row }: { row: Contribution }) {
+function Links({ row }: { row: UpstreamProject }) {
   return (
     <span className="flex flex-col gap-1.5">
-      <a
-        href={row.pr}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="label inline-flex items-center gap-1.5 text-accent underline decoration-2 underline-offset-4 hover:decoration-[3px]"
-      >
-        PR #{row.prNumber}
-        <ArrowUpRight className="h-3.5 w-3.5" />
-      </a>
-      {row.issue && (
+      {row.pulls.map((pull) => (
         <a
-          href={row.issue}
+          key={pull.href}
+          href={pull.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="label inline-flex items-center gap-1.5 text-accent underline decoration-2 underline-offset-4 hover:decoration-[3px]"
+        >
+          #{pull.number}
+          <span className="text-muted-foreground">{pull.merged}</span>
+          <ArrowUpRight className="h-3.5 w-3.5 shrink-0" />
+        </a>
+      ))}
+      {row.issues?.map((issue) => (
+        <a
+          key={issue.href}
+          href={issue.href}
           target="_blank"
           rel="noopener noreferrer"
           className="label inline-flex items-center gap-1.5 text-muted-foreground underline decoration-2 underline-offset-4 hover:text-foreground"
         >
-          Issue #{row.issueNumber}
-          <ArrowUpRight className="h-3.5 w-3.5" />
+          Issue #{issue.number}
+          <ArrowUpRight className="h-3.5 w-3.5 shrink-0" />
         </a>
-      )}
+      ))}
       {row.resources?.map((resource) => (
         <a
           key={resource.href}
@@ -40,31 +45,45 @@ function Links({ row }: { row: Contribution }) {
   )
 }
 
-export function OssTable({ contributions }: { contributions: Contribution[] }) {
+function Repo({ row }: { row: UpstreamProject }) {
+  return (
+    <>
+      <span className="block font-display text-[1.05rem] font-extrabold uppercase leading-none tracking-[-0.02em]">
+        {row.project}
+      </span>
+      <span className="mt-2 block text-[0.78rem] leading-5 text-muted-foreground">{row.repo}</span>
+      <span className="mt-1 block text-[0.78rem] leading-5 text-muted-foreground">
+        {row.count === 1 ? '1 merge' : `${row.count} merges`} · {row.window}
+      </span>
+    </>
+  )
+}
+
+export function OssTable({ contributions }: { contributions: UpstreamProject[] }) {
   return (
     <>
       <div className="hidden overflow-x-auto lg:block">
         <table className="w-full border-collapse border-[3px] border-foreground bg-card text-left">
-          <caption className="sr-only">Twelve merged open-source pull requests, with what each one fixed.</caption>
+          <caption className="sr-only">
+            Merged open-source work, one row per repository, with what the merged pull requests change and why it
+            matters.
+          </caption>
           <thead>
             <tr className="bg-foreground text-background">
               <th scope="col" className="label px-4 py-3 align-bottom">
                 OSS
               </th>
               <th scope="col" className="label px-4 py-3 align-bottom">
-                Project
+                Repository
               </th>
               <th scope="col" className="label px-4 py-3 align-bottom">
-                What was broken
+                The merged work
               </th>
               <th scope="col" className="label px-4 py-3 align-bottom">
-                What the fix does
+                Why it matters
               </th>
               <th scope="col" className="label px-4 py-3 align-bottom">
-                Why it mattered
-              </th>
-              <th scope="col" className="label px-4 py-3 align-bottom">
-                Links
+                Merges
               </th>
             </tr>
           </thead>
@@ -75,14 +94,9 @@ export function OssTable({ contributions }: { contributions: Contribution[] }) {
                   {row.index}
                 </th>
                 <td className="px-4 py-4">
-                  <span className="block font-display text-[1.05rem] font-extrabold uppercase leading-none tracking-[-0.02em]">
-                    {row.project}
-                  </span>
-                  <span className="mt-2 block text-[0.78rem] leading-5 text-muted-foreground">{row.repo}</span>
-                  <span className="mt-1 block text-[0.78rem] leading-5 text-muted-foreground">Merged {row.merged}</span>
+                  <Repo row={row} />
                 </td>
-                <td className="px-4 py-4 text-[0.92rem] leading-6">{row.broken}</td>
-                <td className="px-4 py-4 text-[0.92rem] leading-6">{row.change}</td>
+                <td className="px-4 py-4 text-[0.92rem] leading-6">{row.what}</td>
                 <td className="px-4 py-4 text-[0.92rem] leading-6 text-muted-foreground">{row.why}</td>
                 <td className="whitespace-nowrap px-4 py-4">
                   <Links row={row} />
@@ -98,17 +112,17 @@ export function OssTable({ contributions }: { contributions: Contribution[] }) {
           <article key={row.index} className="brut bg-card p-5">
             <div className="flex items-baseline justify-between gap-3">
               <span className="label text-accent">{row.index}</span>
-              <span className="text-[0.78rem] leading-5 text-muted-foreground">Merged {row.merged}</span>
+              <span className="text-[0.78rem] leading-5 text-muted-foreground">
+                {row.count === 1 ? '1 merge' : `${row.count} merges`} · {row.window}
+              </span>
             </div>
             <h3 className="mt-3 font-display text-[1.2rem] font-extrabold uppercase leading-none tracking-[-0.02em]">
               {row.project}
             </h3>
             <p className="mt-1 text-[0.78rem] leading-5 text-muted-foreground">{row.repo}</p>
-            <p className="label mt-4 text-muted-foreground">What was broken</p>
-            <p className="mt-1 text-[0.95rem] leading-7">{row.broken}</p>
-            <p className="label mt-3 text-muted-foreground">What the fix does</p>
-            <p className="mt-1 text-[0.95rem] leading-7">{row.change}</p>
-            <p className="label mt-3 text-muted-foreground">Why it mattered</p>
+            <p className="label mt-4 text-muted-foreground">The merged work</p>
+            <p className="mt-1 text-[0.95rem] leading-7">{row.what}</p>
+            <p className="label mt-3 text-muted-foreground">Why it matters</p>
             <p className="mt-1 text-[0.95rem] leading-7">{row.why}</p>
             <div className="mt-4 border-t-2 border-foreground/20 pt-3">
               <Links row={row} />
