@@ -5,7 +5,7 @@ import Script from 'next/script'
 
 /**
  * Cloudflare Web Analytics: free, cookieless page-view analytics for
- * tuhinc.netlify.app. The dashboard shows visitors, page views, top pages,
+ * tuhin.is-a.dev. The dashboard shows visitors, page views, top pages,
  * referrers and countries. The beacon token only identifies the site there.
  */
 const CF_BEACON_TOKEN = '127721d0d5ef473d9ff28aa1c1a366dd'

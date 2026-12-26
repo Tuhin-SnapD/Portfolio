@@ -1,13 +1,26 @@
 import { Metadata } from 'next'
 import { BlogList } from '@/components/blog-list'
 import { getAllPosts, getCategories } from '@/lib/blog'
-import { BreadcrumbJsonLd } from '@/components/structured-data'
+import { BreadcrumbJsonLd, CollectionPageJsonLd } from '@/components/structured-data'
 
 export const metadata: Metadata = {
   title: 'Engineering Notes',
   description:
     'Project notes and technical write-ups by Tuhin Chakrabarty on backend engineering, distributed systems, and full-stack development.',
   alternates: { canonical: '/blog' },
+  openGraph: {
+    type: 'website',
+    url: '/blog',
+    title: 'Engineering notes | Tuhin Chakrabarty',
+    description:
+      'Project notes and technical write-ups on backend engineering, distributed systems, and full-stack development.',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Engineering notes | Tuhin Chakrabarty',
+    description:
+      'Project notes and technical write-ups on backend engineering, distributed systems, and full-stack development.',
+  },
 }
 
 export default function BlogPage() {
@@ -21,6 +34,12 @@ export default function BlogPage() {
           { name: 'Home', path: '/' },
           { name: 'Writing', path: '/blog' },
         ]}
+      />
+      <CollectionPageJsonLd
+        name="Engineering notes by Tuhin Chakrabarty"
+        description="Project write-ups and technical notes by Tuhin Chakrabarty on backend engineering, distributed systems and full-stack development."
+        path="/blog"
+        items={posts.map((post) => ({ name: post.title, path: `/blog/${post.slug}` }))}
       />
       <div className="section-shell">
         <header className="mb-12 max-w-3xl border-b border-border pb-9">
