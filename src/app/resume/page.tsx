@@ -129,7 +129,7 @@ export default function ResumePage() {
               aria-label="Open the resume PDF in a new tab"
             >
               <Image
-                src="/images/resume/page-1.png"
+                src="/images/resume/page-1.webp"
                 alt="Page one of Tuhin Chakrabarty's resume: summary, experience at PayU and Bank of America, education, the ReconAI, ShardX and CodeMind projects, merged open-source work, and technical skills."
                 width={909}
                 height={1287}

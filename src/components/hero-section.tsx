@@ -130,7 +130,7 @@ export function HeroSection() {
               </span>
               <div className="relative aspect-[4/5] overflow-hidden bg-secondary">
                 <Image
-                  src="/images/tuhin.jpg"
+                  src="/images/tuhin.webp"
                   alt="Tuhin Chakrabarty"
                   fill
                   priority

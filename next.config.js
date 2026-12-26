@@ -2,13 +2,14 @@
 const nextConfig = {
   poweredByHeader: false,
   compress: true,
-  // Every image in this project is already compressed (WebP/JPEG, 28-70 kB).
-  // Netlify's Next runtime rejects /_next/image requests with 400 ("Unable to
-  // optimize image and unable to fallback to upstream image"), which broke the
-  // avatar and project screenshots in production. Serving the files directly is
-  // both reliable and faster: no image function hop, just the CDN.
+  // Images are stored as WebP at their native size and served through Next's
+  // image pipeline, so each viewport gets a variant sized for it instead of the
+  // full screenshot. The pipeline was switched off when Netlify's Next runtime
+  // answered /_next/image with 400; that is re-checked on every deploy preview,
+  // and a 400 on /_next/image is the signal to put `unoptimized: true` back.
   images: {
-    unoptimized: true,
+    formats: ['image/webp'],
+    minimumCacheTTL: 2592000,
   },
   // Security headers belong here, not in netlify.toml: the Netlify Next runtime
   // serves HTML from its function, and the toml [[headers]] block never reached
