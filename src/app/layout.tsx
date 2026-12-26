@@ -7,7 +7,17 @@ import { Analytics } from '@/components/analytics'
 import { Header } from '@/components/header'
 import { Footer } from '@/components/footer'
 import { WebsiteJsonLd } from '@/components/structured-data'
-import { PERSON, SITE_DESCRIPTION, SITE_KEYWORDS, SITE_NAME, SITE_TITLE, SITE_URL, absoluteUrl } from '@/lib/site'
+import {
+  BING_SITE_VERIFICATION,
+  GOOGLE_SITE_VERIFICATION,
+  PERSON,
+  SITE_DESCRIPTION,
+  SITE_KEYWORDS,
+  SITE_NAME,
+  SITE_TITLE,
+  SITE_URL,
+  absoluteUrl,
+} from '@/lib/site'
 
 const display = Archivo({ subsets: ['latin'], variable: '--font-display', display: 'swap' })
 const body = Inter({ subsets: ['latin'], variable: '--font-body', display: 'swap' })
@@ -18,7 +28,10 @@ const mono = JetBrains_Mono({
   display: 'swap',
 })
 
-const googleSiteVerification = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
+const verification: NonNullable<Metadata['verification']> = {
+  ...(GOOGLE_SITE_VERIFICATION ? { google: GOOGLE_SITE_VERIFICATION } : {}),
+  ...(BING_SITE_VERIFICATION ? { other: { 'msvalidate.01': BING_SITE_VERIFICATION } } : {}),
+}
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -33,9 +46,6 @@ export const metadata: Metadata = {
   creator: PERSON.name,
   publisher: PERSON.name,
   category: 'technology',
-  alternates: {
-    canonical: '/',
-  },
   openGraph: {
     type: 'profile',
     firstName: PERSON.givenName,
@@ -63,7 +73,7 @@ export const metadata: Metadata = {
       'max-snippet': -1,
     },
   },
-  verification: googleSiteVerification ? { google: googleSiteVerification } : undefined,
+  verification: Object.keys(verification).length > 0 ? verification : undefined,
   icons: {
     icon: [{ url: '/icon.svg', type: 'image/svg+xml' }],
     shortcut: '/icon.svg',

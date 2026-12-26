@@ -1,5 +1,5 @@
 import { ImageResponse } from 'next/og'
-import { PERSON, SITE_URL } from '@/lib/site'
+import { PERSON, SITE_HOST } from '@/lib/site'
 
 export const alt = 'Tuhin Chakrabarty - Software Engineer 2 at PayU, backend and distributed systems'
 export const size = { width: 1200, height: 630 }
@@ -8,8 +8,6 @@ export const contentType = 'image/png'
 export const runtime = 'edge'
 
 export default function OpengraphImage() {
-  const host = new URL(SITE_URL).host.replace(/^www\./, '')
-
   return new ImageResponse(
     (
       <div
@@ -42,7 +40,7 @@ export default function OpengraphImage() {
           >
             TC
           </div>
-          <div style={{ display: 'flex', fontSize: 26, color: '#a64c31', letterSpacing: 1 }}>{host}</div>
+          <div style={{ display: 'flex', fontSize: 26, color: '#a64c31', letterSpacing: 1 }}>{SITE_HOST}</div>
         </div>
 
         <div style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>

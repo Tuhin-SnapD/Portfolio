@@ -19,6 +19,12 @@ export const metadata: Metadata = {
     description:
       'About Tuhin Chakrabarty, a software engineer in Bengaluru. Software Engineer 2 at PayU working on backend, distributed systems and payment infrastructure.',
   },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'About Tuhin Chakrabarty | Software Engineer 2 at PayU, Bengaluru',
+    description:
+      'About Tuhin Chakrabarty, a software engineer in Bengaluru. Software Engineer 2 at PayU working on backend, distributed systems and payment infrastructure.',
+  },
 }
 
 const elsewhere = [
