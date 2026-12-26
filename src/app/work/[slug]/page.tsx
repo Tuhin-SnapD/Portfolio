@@ -25,6 +25,8 @@ export function generateMetadata({ params }: Params): Metadata {
     alternates: { canonical: `/work/${study.slug}` },
     openGraph: {
       type: 'article',
+      siteName: 'Tuhin Chakrabarty',
+      locale: 'en_US',
       url: `${SITE_URL}/work/${study.slug}`,
       title: `${title} | Tuhin Chakrabarty`,
       description: study.oneLine,
