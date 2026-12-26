@@ -159,6 +159,86 @@ export function WebsiteJsonLd() {
   return <JsonLd data={websiteSchema()} />
 }
 
+/** One case study: the project itself, tied back to the person who built it. */
+export function caseStudySchema(study: {
+  slug: string
+  name: string
+  kind: string
+  oneLine: string
+  repo: string
+  demo?: string
+  stack: { area: string; items: string[] }[]
+}): Json {
+  const url = absoluteUrl(`/work/${study.slug}`)
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareSourceCode',
+    '@id': `${url}#software`,
+    name: study.name,
+    description: study.oneLine,
+    url,
+    codeRepository: study.repo,
+    applicationCategory: study.kind,
+    keywords: study.stack.flatMap((group) => group.items).join(', '),
+    author: { '@id': personId },
+    isPartOf: { '@id': websiteId },
+    ...(study.demo ? { sameAs: [study.demo] } : {}),
+  }
+}
+
+export function CaseStudyJsonLd(props: {
+  study: {
+    slug: string
+    name: string
+    kind: string
+    oneLine: string
+    repo: string
+    demo?: string
+    stack: { area: string; items: string[] }[]
+  }
+}) {
+  return <JsonLd data={caseStudySchema(props.study)} />
+}
+
+/** An index page (work, writing) as a CollectionPage with an ordered ItemList. */
+export function collectionPageSchema(props: {
+  name: string
+  description: string
+  path: string
+  items: { name: string; path: string }[]
+}): Json {
+  const url = absoluteUrl(props.path)
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    '@id': `${url}#collection`,
+    url,
+    name: props.name,
+    description: props.description,
+    isPartOf: { '@id': websiteId },
+    about: { '@id': personId },
+    mainEntity: {
+      '@type': 'ItemList',
+      numberOfItems: props.items.length,
+      itemListElement: props.items.map((item, index) => ({
+        '@type': 'ListItem',
+        position: index + 1,
+        name: item.name,
+        url: absoluteUrl(item.path),
+      })),
+    },
+  }
+}
+
+export function CollectionPageJsonLd(props: {
+  name: string
+  description: string
+  path: string
+  items: { name: string; path: string }[]
+}) {
+  return <JsonLd data={collectionPageSchema(props)} />
+}
+
 export function BreadcrumbJsonLd({ trail }: { trail: { name: string; path: string }[] }) {
   return <JsonLd data={breadcrumbSchema(trail)} />
 }

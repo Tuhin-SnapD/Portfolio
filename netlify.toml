@@ -9,14 +9,47 @@
 [[plugins]]
   package = "@netlify/plugin-nextjs"
 
-
 [functions]
   directory = ".netlify/functions"
+
+# One canonical host. The netlify.app address and plain HTTP both redirect to the
+# domain the site is published on, so the two hosts never compete as duplicate
+# content. Deploy previews (deploy-preview-<n>--…) are unaffected: these rules
+# match the exact host.
+[[redirects]]
+  from = "https://tuhinc.netlify.app/*"
+  to = "https://tuhin.is-a.dev/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "http://tuhin.is-a.dev/*"
+  to = "https://tuhin.is-a.dev/:splat"
+  status = 301
+  force = true
 
 [[headers]]
   for = "/*"
   [headers.values]
     X-Frame-Options = "DENY"
     X-Content-Type-Options = "nosniff"
-    Referrer-Policy = "origin-when-cross-origin"
-    X-XSS-Protection = "1; mode=block" 
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    X-XSS-Protection = "1; mode=block"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+    Strict-Transport-Security = "max-age=63072000; includeSubDomains; preload"
+
+# Next fingerprints everything under /_next/static, so it can be cached forever.
+[[headers]]
+  for = "/_next/static/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/images/*"
+  [headers.values]
+    Cache-Control = "public, max-age=2592000"
+
+[[headers]]
+  for = "/*.pdf"
+  [headers.values]
+    Cache-Control = "public, max-age=86400"

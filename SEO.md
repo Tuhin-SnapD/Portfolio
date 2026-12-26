@@ -1,79 +1,78 @@
-# SEO setup
+# SEO and share metadata
 
-Everything social networks and search engines read lives in one place: `src/lib/site.ts`.
+The site is published at **https://tuhin.is-a.dev**. Everything search engines and
+social networks read is built from one place, `src/lib/site.ts`.
 
-## What is already implemented
+## One canonical host
 
-| Feature | Where |
+`SITE_URL` is fixed to `https://tuhin.is-a.dev` and is not inferred from the host a
+build runs on. Netlify's own `URL` variable reports `tuhinc.netlify.app` while that
+is still the site's primary address, which is how canonicals, the sitemap, the
+robots file and the share card ended up naming the netlify subdomain after the
+custom domain went live. `NEXT_PUBLIC_SITE_URL` still overrides it if the site ever
+moves again.
+
+`netlify.toml` sends `https://tuhinc.netlify.app/*` and plain HTTP to
+`https://tuhin.is-a.dev/*` with a 301, so the two hosts never compete as duplicate
+content. Deploy previews are untouched: those rules match the exact host.
+
+## What each page emits
+
+| Signal | Where |
 | --- | --- |
-| Canonical URLs on every page | `metadata.alternates.canonical` in each page + `layout.tsx` |
-| Title template (`%s \| Tuhin Chakrabarty`) | `src/app/layout.tsx` |
-| Per-page titles, descriptions, keywords | `layout.tsx`, `blog/page.tsx`, `blog/[slug]/page.tsx`, `resume/page.tsx` |
-| Open Graph + Twitter cards (1200×630) | `src/app/opengraph-image.tsx`, `src/app/blog/[slug]/opengraph-image.tsx` |
-| Person / WebSite / ProfilePage JSON-LD | `src/components/structured-data.tsx` |
-| BlogPosting + BreadcrumbList JSON-LD | blog article pages |
-| FAQPage JSON-LD with visible Q&A | `src/components/faq-section.tsx` on the home page |
-| `sitemap.xml` (all pages + 50 articles) | `src/app/sitemap.ts` |
-| `robots.txt` referencing the sitemap | `src/app/robots.ts` |
-| Web app manifest | `src/app/manifest.ts` |
-| Favicon (SVG, TC monogram) | `src/app/icon.svg` |
-| `<link rel="me">` identity links | `layout.tsx` |
-| `rel="author"` + resume PDF alternate link | `layout.tsx` |
+| Canonical URL | `alternates.canonical` in every page's metadata |
+| Title and description | per page, written for that page |
+| Open Graph + Twitter card | per page, image from `src/app/opengraph-image.tsx` (1200×630) and `src/app/blog/[slug]/opengraph-image.tsx` |
+| Person, WebSite, ProfilePage JSON-LD | `src/components/structured-data.tsx`, rendered in `layout.tsx` and on `/` |
+| SoftwareSourceCode + BreadcrumbList JSON-LD | case-study pages |
+| BlogPosting + BreadcrumbList JSON-LD | article pages |
+| CollectionPage + ItemList JSON-LD | `/work` and `/blog` |
+| `sitemap.xml` | `src/app/sitemap.ts` (every page, case study and article) |
+| `robots.txt` | `src/app/robots.ts`, points at the sitemap on the canonical host |
+| Web app manifest, icons | `src/app/manifest.ts`, `src/app/icon.svg`, `src/app/apple-icon.png`, `src/app/favicon.ico` |
 
-## Required before launch
+## Security and caching headers
 
-The production site lives at **https://tuhinc-portfolio.netlify.app**. All canonicals, the
-sitemap, `robots.txt`, Open Graph URLs and JSON-LD are built from `NEXT_PUBLIC_SITE_URL`:
+Set in `netlify.toml`: HSTS (two years, preload), `X-Content-Type-Options`,
+`X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`; immutable caching for
+`/_next/static/*`, a month for `/images/*`, a day for the resume PDF.
+
+## Search Console and Bing: the part that needs your sign-in
+
+Both services hand out a per-account token. Nothing in the repo can contain it in
+advance, so this is the one step that is yours.
+
+**Google Search Console, HTML file method**
+
+1. `node scripts/seo/verification.mjs googleXXXXXXXX.html` — pass the exact file
+   name Search Console offers for download (or paste the name here and it gets
+   committed for you).
+2. Commit and deploy. The file is served from the site root because `public/` is.
+3. Open the file's URL to confirm it shows the single `google-site-verification:`
+   line, then click **Verify** in Search Console.
+
+**Meta tag instead of the file** — set `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` to
+the `content` value in the build environment and deploy. `layout.tsx` emits the
+tag when it is present.
+
+**Bing Webmaster Tools** — `node scripts/seo/verification.mjs --bing <key>` writes
+`public/BingSiteAuth.xml`; `NEXT_PUBLIC_BING_SITE_VERIFICATION` does the same job
+as a meta tag.
+
+After verification: submit `https://tuhin.is-a.dev/sitemap.xml`, then use URL
+Inspection on the home page and **Request indexing**.
+
+## Off-site signals
+
+Google decides "Tuhin Chakrabarty" → this site mostly from corroborating links.
+The URL belongs in the GitHub profile website field, LinkedIn contact info, and
+any other profile that mentions the name. Keep the spelling consistent.
+
+## Checking the built HTML, not the source
 
 ```bash
-# .env.local / Vercel / Netlify environment variables
-NEXT_PUBLIC_SITE_URL=https://your-domain.com
+npm run build && npm start
+curl -s localhost:3000 | grep -E 'canonical|og:|twitter:|ld\+json'
+curl -s localhost:3000/sitemap.xml | head -20
+curl -s localhost:3000/robots.txt
 ```
-
-If the variable is unset, the site falls back to `https://tuhinc-portfolio.netlify.app`, and
-on Vercel/Netlify it auto-detects `VERCEL_PROJECT_PRODUCTION_URL` / `URL`.
-
-> **Custom domain beats a netlify.app subdomain for a name query.** If you buy
-> `tuhinchakrabarty.com`, point it at Netlify and set `NEXT_PUBLIC_SITE_URL` to it; every
-> canonical, sitemap entry and schema URL updates on the next deploy.
-
-### Images
-
-`next.config.js` sets `images.unoptimized: true`. Netlify's Next runtime answers
-`/_next/image` with HTTP 400 ("Unable to optimize image…"), which left the avatar and
-project screenshots blank in production. All images are already compressed WebP/JPEG
-(28–70 kB), so they are served straight from the CDN — faster and immune to that bug.
-
-
-## Google Search Console (do this once)
-
-1. Open <https://search.google.com/search-console> → **Add property** → **URL prefix** with your domain.
-2. Choose **HTML tag** verification, copy only the `content` value, and set it as
-   `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` (or verify by DNS, which needs no code change).
-3. Deploy, then **Sitemaps → Add** `sitemap.xml`.
-4. **URL Inspection** → paste the home page URL → **Request indexing**.
-5. Submit the resume page and your three best articles the same way.
-
-## Off-site signals (they matter more than on-page tweaks for a name query)
-
-Google decides "Tuhin Chakrabarty" → this site mostly from corroborating links. Add the URL to:
-
-- GitHub profile **Website** field and repos' homepage field
-- LinkedIn **Contact info → Website**
-- X/Twitter bio, and any HackerRank / LeetCode / Dev.to / Medium profile
-- Your email signature and resume PDF footer
-
-Keep the name spelling consistent: **Tuhin Chakrabarty**.
-
-## Note on competition
-
-There is another well-indexed person with the same name (an ML researcher). Entity
-disambiguation is handled by: the `Person` schema with `worksFor` PayU, `alumniOf` VIT,
-`address` Bengaluru, and `sameAs` links to your GitHub/LinkedIn/HackerRank, plus the FAQ
-section that spells out "Tuhin Chakrabarty is a software engineer at PayU in Bengaluru".
-
-**Retire the old Lovable deployment.** `https://tuhin-dev.lovable.app` still serves an older
-copy of this portfolio. Two live copies of the same content split ranking signals, and the
-older domain currently has more history. Either shut that deployment down, redirect it to
-`tuhinc-portfolio.netlify.app`, or set its canonical to the Netlify URL.
-

@@ -3,7 +3,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { ArrowLeft, ArrowUpRight, ExternalLink } from 'lucide-react'
-import { BreadcrumbJsonLd } from '@/components/structured-data'
+import { BreadcrumbJsonLd, CaseStudyJsonLd } from '@/components/structured-data'
 import { GithubIcon } from '@/components/icons'
 import { Mechanism } from '@/components/mechanism'
 import { CASE_STUDIES, getCaseStudy } from '@/data/work'
@@ -25,7 +25,14 @@ export function generateMetadata({ params }: Params): Metadata {
     alternates: { canonical: `/work/${study.slug}` },
     openGraph: {
       type: 'article',
+      siteName: 'Tuhin Chakrabarty',
+      locale: 'en_US',
       url: `${SITE_URL}/work/${study.slug}`,
+      title: `${title} | Tuhin Chakrabarty`,
+      description: study.oneLine,
+    },
+    twitter: {
+      card: 'summary_large_image',
       title: `${title} | Tuhin Chakrabarty`,
       description: study.oneLine,
     },
@@ -54,6 +61,7 @@ export default function CaseStudyPage({ params }: Params) {
           { name: study.name, path: `/work/${study.slug}` },
         ]}
       />
+      <CaseStudyJsonLd study={study} />
       <div className="section-shell">
         <Link
           href="/work"
