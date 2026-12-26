@@ -1,6 +1,6 @@
 import { ImageResponse } from 'next/og'
 import { getPostBySlug } from '@/lib/blog'
-import { PERSON, SITE_URL } from '@/lib/site'
+import { PERSON, SITE_HOST } from '@/lib/site'
 
 export const alt = 'Article by Tuhin Chakrabarty'
 export const size = { width: 1200, height: 630 }
@@ -10,7 +10,6 @@ export const runtime = 'edge'
 
 export default function PostOpengraphImage({ params }: { params: { slug: string } }) {
   const post = getPostBySlug(params.slug)
-  const host = new URL(SITE_URL).host.replace(/^www\./, '')
   const title = post?.title ?? PERSON.name
   const category = post?.category ?? 'Engineering'
 
@@ -33,7 +32,7 @@ export default function PostOpengraphImage({ params }: { params: { slug: string 
           <div style={{ display: 'flex', fontSize: 24, color: '#a64c31', letterSpacing: 2 }}>
             {category.toUpperCase()}
           </div>
-          <div style={{ display: 'flex', fontSize: 24, color: '#695f57' }}>{host}</div>
+          <div style={{ display: 'flex', fontSize: 24, color: '#695f57' }}>{SITE_HOST}</div>
         </div>
 
         <div

@@ -1,4 +1,5 @@
 import emailjs from '@emailjs/browser'
+import { SITE_URL } from '@/lib/site'
 
 // Contact form delivery via EmailJS. Only the public key ships to the browser,
 // exactly as EmailJS intends; delivery runs through the email service connected
@@ -31,7 +32,7 @@ export const sendContactMessage = async (formData: {
         subject: formData.subject,
         message: formData.message,
         time: new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' }),
-        site_url: 'https://tuhinc.netlify.app',
+        site_url: SITE_URL,
         to_email: CONTACT_TO_EMAIL,
       },
       EMAILJS_CONFIG.PUBLIC_KEY,

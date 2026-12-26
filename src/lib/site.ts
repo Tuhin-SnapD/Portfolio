@@ -1,24 +1,23 @@
 /**
  * Single source of truth for everything search engines and social networks need.
  *
- * The canonical origin is resolved from the environment so the same build works on
- * Vercel, Netlify and any self-hosted domain. Set NEXT_PUBLIC_SITE_URL to the
- * production domain to make canonicals, sitemap and JSON-LD point at it.
+ * The production origin is fixed here rather than inferred from the host the build
+ * happens to run on. Netlify's own `URL` variable reports the netlify.app address
+ * whenever that is still the site's primary domain, which is how canonicals, the
+ * sitemap and the share card kept pointing at tuhinc.netlify.app after
+ * tuhin.is-a.dev started serving the same site. A deploy preview or a future
+ * domain move is handled by NEXT_PUBLIC_SITE_URL, never by guessing.
  */
-const FALLBACK_URL = 'https://tuhinc.netlify.app'
+const PRODUCTION_URL = 'https://tuhin.is-a.dev'
 
 function resolveSiteUrl(): string {
-  if (process.env.NEXT_PUBLIC_SITE_URL) return process.env.NEXT_PUBLIC_SITE_URL
-  // Vercel exposes the production domain at build time.
-  if (process.env.VERCEL_PROJECT_PRODUCTION_URL) {
-    return `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-  }
-  // Netlify exposes the primary site URL.
-  if (process.env.URL) return process.env.URL
-  return FALLBACK_URL
+  return (process.env.NEXT_PUBLIC_SITE_URL?.trim() || PRODUCTION_URL).replace(/\/+$/, '')
 }
 
-export const SITE_URL = resolveSiteUrl().replace(/\/+$/, '')
+export const SITE_URL = resolveSiteUrl()
+
+/** Host without a www prefix, for anywhere the bare domain is shown as text. */
+export const SITE_HOST = new URL(SITE_URL).host.replace(/^www\./, '')
 
 export const absoluteUrl = (path = '/') => new URL(path, SITE_URL).toString()
 
@@ -38,7 +37,9 @@ export const PERSON = {
   alumniOf: 'Vellore Institute of Technology',
 } as const
 
-export const SITE_NAME = `${PERSON.name} - Software Engineer`
+export const SITE_NAME = PERSON.name
+
+export const SITE_TAGLINE = `${PERSON.jobTitle} at ${PERSON.employer}, ${PERSON.location.split(',')[0]}`
 
 export const SITE_TITLE = 'Tuhin Chakrabarty | Software Engineer 2 at PayU, Bengaluru'
 
@@ -104,3 +105,11 @@ export const PERSON_KNOWS_ABOUT = [
 ]
 
 export const SOCIAL_PROFILES = [PERSON.github, PERSON.linkedin, PERSON.hackerrank]
+
+/**
+ * Search-engine ownership tokens. Either value can also be set in the build
+ * environment; leaving both empty simply emits no verification tag.
+ */
+export const GOOGLE_SITE_VERIFICATION = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION?.trim() ?? ''
+
+export const BING_SITE_VERIFICATION = process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION?.trim() ?? ''

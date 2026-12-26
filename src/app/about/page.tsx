@@ -11,10 +11,18 @@ export const metadata: Metadata = {
   alternates: { canonical: '/about' },
   openGraph: {
     type: 'profile',
+    siteName: 'Tuhin Chakrabarty',
+    locale: 'en_US',
     firstName: PERSON.givenName,
     lastName: PERSON.familyName,
     username: 'Tuhin-SnapD',
     url: `${SITE_URL}/about`,
+    title: 'About Tuhin Chakrabarty | Software Engineer 2 at PayU, Bengaluru',
+    description:
+      'About Tuhin Chakrabarty, a software engineer in Bengaluru. Software Engineer 2 at PayU working on backend, distributed systems and payment infrastructure.',
+  },
+  twitter: {
+    card: 'summary_large_image',
     title: 'About Tuhin Chakrabarty | Software Engineer 2 at PayU, Bengaluru',
     description:
       'About Tuhin Chakrabarty, a software engineer in Bengaluru. Software Engineer 2 at PayU working on backend, distributed systems and payment infrastructure.',

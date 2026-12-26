@@ -1,7 +1,7 @@
 import { Metadata } from 'next'
 import Link from 'next/link'
 import { ArrowUpRight } from 'lucide-react'
-import { BreadcrumbJsonLd } from '@/components/structured-data'
+import { BreadcrumbJsonLd, CollectionPageJsonLd } from '@/components/structured-data'
 import { WorkList } from '@/components/work-list'
 import { OssTable } from '@/components/oss-table'
 import { CASE_STUDIES, PROJECTS } from '@/data/work'
@@ -9,15 +9,24 @@ import { UPSTREAM, UPSTREAM_MERGES, UPSTREAM_REPOS } from '@/data/oss'
 import { SITE_URL } from '@/lib/site'
 
 export const metadata: Metadata = {
-  title: { absolute: 'Work · every project | Tuhin Chakrabarty' },
+  title: { absolute: 'Projects and open source | Tuhin Chakrabarty' },
   description:
-    'All ten projects by Tuhin Chakrabarty: what each one does, its stack, its honest status, and a case study where one exists.',
+    'Ten projects by Tuhin Chakrabarty with the stack behind each, its real status, a case study where one exists, and the open-source work merged upstream.',
   alternates: { canonical: '/work' },
   openGraph: {
     type: 'website',
+    siteName: 'Tuhin Chakrabarty',
+    locale: 'en_US',
     url: `${SITE_URL}/work`,
-    title: 'Work · every project | Tuhin Chakrabarty',
-    description: 'All ten projects, with what each does, its stack and its honest status.',
+    title: 'Projects and open source | Tuhin Chakrabarty',
+    description:
+      'Ten projects with the stack behind each, their real status, and the open-source work merged upstream.',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Projects and open source | Tuhin Chakrabarty',
+    description:
+      'Ten projects with the stack behind each, their real status, and the open-source work merged upstream.',
   },
 }
 
@@ -29,6 +38,12 @@ export default function WorkIndexPage() {
           { name: 'Home', path: '/' },
           { name: 'Work', path: '/work' },
         ]}
+      />
+      <CollectionPageJsonLd
+        name="Work by Tuhin Chakrabarty"
+        description="Every project by Tuhin Chakrabarty, plus the open-source work merged upstream, with a case study for each project that has one."
+        path="/work"
+        items={CASE_STUDIES.map((study) => ({ name: study.name, path: `/work/${study.slug}` }))}
       />
       <div className="section-shell">
         <header className="border-b-[3px] border-foreground pb-8">

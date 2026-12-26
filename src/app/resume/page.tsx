@@ -5,8 +5,24 @@ import { BreadcrumbJsonLd } from '@/components/structured-data'
 
 export const metadata: Metadata = {
   title: 'Resume',
-  description: 'Experience and selected work by Tuhin Chakrabarty, Software Engineer 2 at PayU in Bengaluru.',
+  description:
+    'Resume of Tuhin Chakrabarty: Software Engineer 2 at PayU and previously Bank of America, backend and distributed systems in Bengaluru, with the PDF to download.',
   alternates: { canonical: '/resume' },
+  openGraph: {
+    type: 'profile',
+    siteName: 'Tuhin Chakrabarty',
+    locale: 'en_US',
+    url: '/resume',
+    title: 'Resume | Tuhin Chakrabarty',
+    description:
+      'Software Engineer 2 at PayU and previously Bank of America. Backend and distributed systems, Bengaluru. The full resume as a PDF.',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Resume | Tuhin Chakrabarty',
+    description:
+      'Software Engineer 2 at PayU and previously Bank of America. Backend and distributed systems, Bengaluru. The full resume as a PDF.',
+  },
 }
 
 const roles = [
