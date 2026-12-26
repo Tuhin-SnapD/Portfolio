@@ -26,7 +26,9 @@ function fail(message) {
 }
 
 if (args.length === 0) {
-  fail('Usage: node scripts/seo/verification.mjs <google-site-verification-file.html>\n       node scripts/seo/verification.mjs --bing <BingSiteAuth key>')
+  fail(
+    'Usage: node scripts/seo/verification.mjs <google-site-verification-file.html>\n       node scripts/seo/verification.mjs --bing <BingSiteAuth key>',
+  )
 }
 
 if (args[0] === '--bing') {
@@ -35,7 +37,9 @@ if (args[0] === '--bing') {
   const path = resolve(PUBLIC_DIR, 'BingSiteAuth.xml')
   writeFileSync(path, `<?xml version="1.0"?>\n<users>\n\t<user>${key}</user>\n</users>\n`)
   console.log(`Wrote ${path}`)
-  console.log('After the next deploy, check https://tuhin.is-a.dev/BingSiteAuth.xml and click Verify in Bing Webmaster Tools.')
+  console.log(
+    'After the next deploy, check https://tuhin.is-a.dev/BingSiteAuth.xml and click Verify in Bing Webmaster Tools.',
+  )
   process.exit(0)
 }
 
