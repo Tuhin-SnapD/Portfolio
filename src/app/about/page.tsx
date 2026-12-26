@@ -11,6 +11,8 @@ export const metadata: Metadata = {
   alternates: { canonical: '/about' },
   openGraph: {
     type: 'profile',
+    siteName: 'Tuhin Chakrabarty',
+    locale: 'en_US',
     firstName: PERSON.givenName,
     lastName: PERSON.familyName,
     username: 'Tuhin-SnapD',

@@ -13,6 +13,8 @@ export const metadata: Metadata = {
   alternates: { canonical: '/' },
   openGraph: {
     type: 'profile',
+    siteName: 'Tuhin Chakrabarty',
+    locale: 'en_US',
     url: '/',
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,
