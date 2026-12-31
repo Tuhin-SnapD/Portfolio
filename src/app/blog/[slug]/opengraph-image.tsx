@@ -8,8 +8,9 @@ export const contentType = 'image/png'
 // node runtime's bundled @vercel/og cannot resolve its wasm binary on Windows builds
 export const runtime = 'edge'
 
-export default function PostOpengraphImage({ params }: { params: { slug: string } }) {
-  const post = getPostBySlug(params.slug)
+export default async function PostOpengraphImage({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params
+  const post = getPostBySlug(slug)
   const title = post?.title ?? PERSON.name
   const category = post?.category ?? 'Engineering'
 
