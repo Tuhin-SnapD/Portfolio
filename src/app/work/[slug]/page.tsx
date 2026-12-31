@@ -9,14 +9,15 @@ import { Mechanism } from '@/components/mechanism'
 import { CASE_STUDIES, getCaseStudy } from '@/data/work'
 import { SITE_URL } from '@/lib/site'
 
-type Params = { params: { slug: string } }
+type Params = { params: Promise<{ slug: string }> }
 
 export function generateStaticParams() {
   return CASE_STUDIES.map((study) => ({ slug: study.slug }))
 }
 
-export function generateMetadata({ params }: Params): Metadata {
-  const study = getCaseStudy(params.slug)
+export async function generateMetadata({ params }: Params): Promise<Metadata> {
+  const { slug } = await params
+  const study = getCaseStudy(slug)
   if (!study) return { title: 'Case study not found' }
   const title = `${study.name} · ${study.kind}`
   return {
@@ -45,8 +46,9 @@ const toneClass: Record<string, string> = {
   design: 'bg-foreground text-background',
 }
 
-export default function CaseStudyPage({ params }: Params) {
-  const study = getCaseStudy(params.slug)
+export default async function CaseStudyPage({ params }: Params) {
+  const { slug } = await params
+  const study = getCaseStudy(slug)
   if (!study) notFound()
 
   const index = CASE_STUDIES.findIndex((item) => item.slug === study.slug)
