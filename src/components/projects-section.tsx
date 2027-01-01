@@ -4,7 +4,7 @@ import { PROJECTS } from '@/data/work'
 import { WorkList } from '@/components/work-list'
 
 /** The three that run or are finished. The rest live on /work. */
-const FEATURED = ['P.04', 'P.10', 'P.02']
+const FEATURED = ['P.04', 'P.09', 'P.02']
 
 export function ProjectsSection() {
   const featured = PROJECTS.filter((project) => FEATURED.includes(project.index))
