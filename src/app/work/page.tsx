@@ -11,7 +11,7 @@ import { SITE_URL } from '@/lib/site'
 export const metadata: Metadata = {
   title: { absolute: 'Projects and open source | Tuhin Chakrabarty' },
   description:
-    'Ten projects by Tuhin Chakrabarty with the stack behind each, its real status, a case study where one exists, and the open-source work merged upstream.',
+    'Nine projects by Tuhin Chakrabarty with the stack behind each, its real status, a case study where one exists, and the open-source work merged upstream.',
   alternates: { canonical: '/work' },
   openGraph: {
     type: 'website',
@@ -20,13 +20,13 @@ export const metadata: Metadata = {
     url: `${SITE_URL}/work`,
     title: 'Projects and open source | Tuhin Chakrabarty',
     description:
-      'Ten projects with the stack behind each, their real status, and the open-source work merged upstream.',
+      'Nine projects with the stack behind each, their real status, and the open-source work merged upstream.',
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Projects and open source | Tuhin Chakrabarty',
     description:
-      'Ten projects with the stack behind each, their real status, and the open-source work merged upstream.',
+      'Nine projects with the stack behind each, their real status, and the open-source work merged upstream.',
   },
 }
 
@@ -52,14 +52,14 @@ export default function WorkIndexPage() {
             Every project.
           </h1>
           <p className="mt-5 max-w-2xl text-[1.02rem] leading-8 text-muted-foreground">
-            Ten projects, each written up the way its repository describes it. Four have a full case study; two of those
-            are design records with no code yet, and they say so.
+            Nine projects, each written up the way its repository describes it. Four have a full case study; two of
+            those are design records with no code yet, and they say so.
           </p>
         </header>
 
         <section className="mt-12">
           <div className="flex flex-wrap items-baseline justify-between gap-3 border-b-2 border-foreground/30 pb-3">
-            <h2 className="section-heading">All ten</h2>
+            <h2 className="section-heading">All nine</h2>
             <p className="label text-muted-foreground">Open any entry in place</p>
           </div>
           <div className="mt-8">

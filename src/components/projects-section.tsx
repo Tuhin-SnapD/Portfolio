@@ -18,7 +18,7 @@ export function ProjectsSection() {
             <h2 className="section-heading mt-4">Things I&apos;ve built, and why.</h2>
           </div>
           <p className="max-w-xs text-[0.95rem] leading-7 text-muted-foreground">
-            Three that run or are finished. The other seven, and the two design records, are on the work page.
+            Three that run or are finished. The other six, and the two design records, are on the work page.
           </p>
         </div>
 

@@ -130,16 +130,6 @@ export const PROJECTS: ProjectCard[] = [
     url: `${REPO}/NewsMelt-Advance-News-Finder`,
   },
   {
-    index: 'P.07',
-    title: 'Smart Todo Assistant',
-    kind: 'AI-assisted task management',
-    problem: 'Task lists fail at the typing stage: nobody wants to structure a task by hand.',
-    build:
-      'An AI-first task manager that parses natural language into structured, multi-step workflows via LLaMA models on Hugging Face Inference API. Flask backend with stateless JWT auth, Google OAuth and Email OTP, and a React UI.',
-    stack: ['Python', 'Flask', 'React', 'LLaMA'],
-    url: `${REPO}/Todos-List`,
-  },
-  {
     index: 'P.08',
     title: 'Conductor',
     kind: 'Agent orchestration',
