@@ -50,12 +50,6 @@ export function AboutSection() {
               >
                 More about me <ArrowUpRight className="h-3.5 w-3.5" />
               </Link>
-              <Link
-                href="/resume"
-                className="push brut inline-flex min-h-11 items-center gap-2 bg-card px-4 label text-foreground transition-colors hover:bg-primary hover:text-background"
-              >
-                Full resume <ArrowUpRight className="h-3.5 w-3.5" />
-              </Link>
             </div>
           </div>
 

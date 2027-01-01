@@ -16,7 +16,6 @@ import {
   SITE_NAME,
   SITE_TITLE,
   SITE_URL,
-  absoluteUrl,
 } from '@/lib/site'
 
 const display = Archivo({ subsets: ['latin'], variable: '--font-display', display: 'swap' })
@@ -103,12 +102,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <link rel="me" href={PERSON.linkedin} />
         <link rel="me" href={PERSON.hackerrank} />
         <link rel="author" href={SITE_URL} />
-        <link
-          rel="alternate"
-          type="application/pdf"
-          href={absoluteUrl(PERSON.resume)}
-          title="Tuhin Chakrabarty - Resume (PDF)"
-        />
       </head>
       <body className="overflow-x-hidden bg-background text-foreground">
         <WebsiteJsonLd />
