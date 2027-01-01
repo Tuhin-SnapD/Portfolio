@@ -30,7 +30,6 @@ export const PERSON = {
   location: 'Bengaluru, Karnataka, India',
   email: 'tuhinchakrabarty14@gmail.com',
   image: '/tuhin-avatar.jpg',
-  resume: '/Tuhin_Chakrabarty_Resume.pdf',
   github: 'https://github.com/Tuhin-SnapD',
   linkedin: 'https://www.linkedin.com/in/tuhin-chakrabarty-1074aa19b/',
   hackerrank: 'https://www.hackerrank.com/profile/tuhinchakrabart1',
@@ -44,7 +43,7 @@ export const SITE_TAGLINE = `${PERSON.jobTitle} at ${PERSON.employer}, ${PERSON.
 export const SITE_TITLE = 'Tuhin Chakrabarty | Software Engineer 2 at PayU, Bengaluru'
 
 export const SITE_DESCRIPTION =
-  'Tuhin Chakrabarty, Software Engineer 2 at PayU in Bengaluru. Backend and distributed systems in Python, Kubernetes and AWS. Projects, writing and resume.'
+  'Tuhin Chakrabarty, Software Engineer 2 at PayU in Bengaluru. Backend and distributed systems in Python, Kubernetes and AWS. Projects, writing and open source.'
 
 export const SITE_KEYWORDS = [
   'Tuhin Chakrabarty',

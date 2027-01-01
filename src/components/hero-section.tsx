@@ -1,6 +1,6 @@
 import Image from 'next/image'
 import Link from 'next/link'
-import { ArrowUpRight, Download } from 'lucide-react'
+import { ArrowUpRight } from 'lucide-react'
 
 const nodes = [
   { id: 'ingest', x: 30, y: 38 },
@@ -108,13 +108,6 @@ export function HeroSection() {
               >
                 See the work <ArrowUpRight className="h-4 w-4" />
               </Link>
-              <a
-                href="/Tuhin_Chakrabarty_Resume.pdf"
-                download
-                className="push brut inline-flex min-h-12 items-center gap-2 bg-card px-5 label text-foreground transition-colors hover:bg-accent hover:text-background"
-              >
-                <Download className="h-4 w-4" /> Resume
-              </a>
             </div>
 
             <p className="mt-8 flex items-center gap-3 label text-muted-foreground">
