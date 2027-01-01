@@ -130,7 +130,7 @@ export const PROJECTS: ProjectCard[] = [
     url: `${REPO}/NewsMelt-Advance-News-Finder`,
   },
   {
-    index: 'P.08',
+    index: 'P.07',
     title: 'Conductor',
     kind: 'Agent orchestration',
     problem:
@@ -143,7 +143,7 @@ export const PROJECTS: ProjectCard[] = [
     status: { label: 'Design stage', tone: 'design', note: 'Architecture documents only' },
   },
   {
-    index: 'P.09',
+    index: 'P.08',
     title: 'Groundline',
     kind: 'Enterprise retrieval',
     problem:
@@ -156,7 +156,7 @@ export const PROJECTS: ProjectCard[] = [
     status: { label: 'Design stage', tone: 'design', note: 'Architecture documents only' },
   },
   {
-    index: 'P.10',
+    index: 'P.09',
     title: 'ModelMesh',
     kind: 'Inference platform',
     problem:
