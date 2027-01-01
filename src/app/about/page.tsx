@@ -1,5 +1,4 @@
 import { Metadata } from 'next'
-import Link from 'next/link'
 import { ArrowUpRight } from 'lucide-react'
 import { BreadcrumbJsonLd, ProfilePageJsonLd } from '@/components/structured-data'
 import { PERSON, SITE_URL } from '@/lib/site'
@@ -55,9 +54,6 @@ export default function AboutPage() {
               notices while they are working.
             </p>
           </div>
-          <Link href="/resume" className="text-link">
-            Resume <ArrowUpRight className="h-4 w-4" />
-          </Link>
         </header>
 
         <div className="mt-12 grid gap-12 lg:grid-cols-[0.7fr_1.3fr] lg:gap-24">
@@ -157,11 +153,7 @@ export default function AboutPage() {
               that.
             </p>
             <p className="mt-4 leading-8 text-muted-foreground">
-              If you want the short version, the{' '}
-              <Link href="/resume" className="text-link">
-                resume
-              </Link>{' '}
-              is here. If you want the code, it is on{' '}
+              If you want the code, it is on{' '}
               <a href={PERSON.github} target="_blank" rel="noopener noreferrer" className="text-link">
                 GitHub
               </a>

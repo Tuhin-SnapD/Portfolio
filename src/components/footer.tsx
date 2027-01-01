@@ -42,14 +42,6 @@ export function Footer() {
             </li>
             <li>
               <Link
-                href="/resume"
-                className="label inline-flex min-h-11 items-center text-muted-foreground transition-colors hover:text-accent"
-              >
-                Resume
-              </Link>
-            </li>
-            <li>
-              <Link
                 href="/blog"
                 className="label inline-flex min-h-11 items-center text-muted-foreground transition-colors hover:text-accent"
               >

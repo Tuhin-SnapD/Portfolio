@@ -11,7 +11,6 @@ const navigation = [
   { name: 'Work', href: '/#projects' },
   { name: 'Open source', href: '/work#open-source' },
   { name: 'Writing', href: '/blog' },
-  { name: 'Resume', href: '/resume' },
 ]
 
 export function Header() {

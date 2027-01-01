@@ -5,7 +5,7 @@ import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
 import { toast } from 'react-hot-toast'
-import { ArrowUpRight, Download, Mail, Send } from 'lucide-react'
+import { ArrowUpRight, Mail, Send } from 'lucide-react'
 import { GithubIcon, HackerRankIcon, LinkedinIcon } from '@/components/icons'
 import { sendContactMessage, CONTACT_TO_EMAIL } from '@/lib/contact'
 
@@ -24,7 +24,6 @@ const channels = [
     icon: HackerRankIcon,
     note: 'practice',
   },
-  { label: 'Resume', href: '/Tuhin_Chakrabarty_Resume.pdf', icon: Download, note: 'pdf', download: true },
 ]
 
 const contactSchema = z.object({
@@ -74,15 +73,11 @@ export function ContactSection() {
               like conversations about backend engineering, distributed systems, and fintech software.
             </p>
             <ul className="mt-9 border-t-[3px] border-foreground">
-              {channels.map(({ label, href, icon: Icon, note, download }) => (
+              {channels.map(({ label, href, icon: Icon, note }) => (
                 <li key={label} className="border-b-[3px] border-foreground">
                   <a
                     href={href}
-                    {...(download
-                      ? { download: true }
-                      : href.startsWith('http')
-                        ? { target: '_blank', rel: 'noopener noreferrer' }
-                        : {})}
+                    {...(href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
                     className="group flex min-h-14 items-center justify-between gap-4 py-3 transition-colors hover:text-accent"
                   >
                     <span className="flex min-w-0 items-center gap-3">
