@@ -48,6 +48,17 @@ export function Footer() {
                 Writing
               </Link>
             </li>
+            <li>
+              <a
+                href="https://tuhin.runs-at.dev"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="label inline-flex min-h-11 items-center gap-1.5 text-muted-foreground transition-colors hover:text-accent"
+              >
+                Console
+                <ArrowUpRight className="h-3 w-3" />
+              </a>
+            </li>
             {profiles.map(({ label, href, icon: Icon }) => (
               <li key={label}>
                 <a
