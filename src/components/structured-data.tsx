@@ -60,7 +60,8 @@ export function personSchema(): Json {
     },
     knowsLanguage: ['English', 'Hindi', 'Bengali'],
     knowsAbout: PERSON_KNOWS_ABOUT,
-    sameAs: SOCIAL_PROFILES,
+    // Both of his own sites, plus the profiles that describe the same person.
+    sameAs: [...SOCIAL_PROFILES, PERSON.console],
   }
 }
 
