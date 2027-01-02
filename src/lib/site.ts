@@ -33,6 +33,7 @@ export const PERSON = {
   github: 'https://github.com/Tuhin-SnapD',
   linkedin: 'https://www.linkedin.com/in/tuhin-chakrabarty-1074aa19b/',
   hackerrank: 'https://www.hackerrank.com/profile/tuhinchakrabart1',
+  console: 'https://tuhin.runs-at.dev',
   alumniOf: 'Vellore Institute of Technology',
 } as const
 
