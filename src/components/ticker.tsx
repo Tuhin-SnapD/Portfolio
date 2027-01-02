@@ -1,7 +1,7 @@
 const items = [
   'Software Engineer 2 @ PayU',
   'Backend · Distributed systems · Fintech',
-  '7 projects, all code public',
+  '9 projects, all code public',
   'Bengaluru, India',
   'Byte & Tell · learn in public',
   'Python · C++ · Kafka · Kubernetes',
