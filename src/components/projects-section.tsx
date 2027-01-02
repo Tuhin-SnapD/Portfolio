@@ -31,7 +31,7 @@ export function ProjectsSection() {
             href="/work"
             className="push brut inline-flex min-h-12 items-center gap-2 bg-card px-5 label text-foreground transition-colors hover:bg-primary hover:text-background"
           >
-            All ten projects <ArrowUpRight className="h-4 w-4" />
+            All nine projects <ArrowUpRight className="h-4 w-4" />
           </Link>
         </div>
       </div>
